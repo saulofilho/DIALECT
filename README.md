@@ -37,7 +37,7 @@ A listed file still shows under "Not counted", so the exception is never hidden.
 
 ## Map
 
-![The city of secscan: districts, towers with their version, and red walls where there is disagreement](media/map.png)
+![The city of secscan: districts, towers with their version, and red walls where there is disagreement](docs/media/map.png)
 
 ```bash
 node bin/dialect.mjs ../secscan --map
@@ -57,7 +57,7 @@ Writes `dialect-secscan.html`, a single file that opens with no server and no in
 
 Files that declare no version inherit the one from the nearest package, walking up the folders. The map contains the names of your files: keep that in mind before sharing the map of a private repository.
 
-The project page, `index.html`, comes from `node tools/site.mjs <repository>`. `moodboard/` holds the visual studies, made with data from secscan.
+The project page, `docs/index.html`, comes from `node tools/site.mjs <repository>`. `docs/moodboard/` holds the visual studies, made with data from secscan.
 
 ## Limits
 

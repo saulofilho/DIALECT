@@ -1,7 +1,7 @@
 // Reads a git repository and writes city.js: files with lines and imports, and who declares a Node version.
-// usage: node tools/city.mjs ../../secscan
+// usage: node tools/city.mjs ../../../secscan
 import {execFileSync as x} from 'node:child_process';import fs from 'node:fs';import path from 'node:path';
-import {detect} from '../../src/detect.mjs';
+import {detect} from '../../../src/detect.mjs';
 const root=path.resolve(process.argv[2]);const files=x('git',['-C',root,'ls-files','-z']).toString().split('\0').filter(Boolean);
 const bin=/\.(png|jpe?g|gif|ico|webp|woff2?|pdf|zip|mp4|svg)$/i,set=new Set(files);
 const out=files.map(f=>{const p=path.join(root,f);if(!fs.existsSync(p)||fs.statSync(p).isDirectory())return null;

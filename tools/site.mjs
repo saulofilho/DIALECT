@@ -1,4 +1,4 @@
-// Writes index.html, the project's page: the live map of one repository, then how to read and use it.
+// Writes docs/index.html, the project's page: the live map of one repository, then how to read and use it.
 // usage: node tools/site.mjs <repository>
 import fs from "node:fs";
 import { makePage } from "../src/page.mjs";
@@ -67,5 +67,5 @@ put("</head>", HEAD);
 put("</main>", BELOW);
 put("</script>\n</body>", SHEET);
 put(`<title>DIALECT: ${city.NAME}</title>`, "<title>DIALECT</title>");
-fs.writeFileSync(new URL("../index.html", import.meta.url), page);
-console.log(`index.html: map of ${city.NAME}, ${city.FILES.length} files, ${Math.round(page.length / 1024)} KB`);
+fs.writeFileSync(new URL("../docs/index.html", import.meta.url), page);
+console.log(`docs/index.html: map of ${city.NAME}, ${city.FILES.length} files, ${Math.round(page.length / 1024)} KB`);
