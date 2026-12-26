@@ -1,0 +1,11 @@
+{
+  "name": "dialect",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Encontra onde um repositório se contradiz sobre a versão do Node.",
+  "type": "module",
+  "bin": { "dialect": "bin/dialect.mjs" },
+  "exports": "./src/detect.mjs",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test" }
+}

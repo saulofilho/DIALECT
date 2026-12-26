@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DIALECT: mood board 2</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:PRECINCT;src:url(fonts/precinct.woff)}@font-face{font-family:MARQUEE;src:url(fonts/marquee.woff)}
+:root{--ui:#fbf7ea;--fg:#122226;--dim:#6b7a78;--wall:#d8232a;--sea:#0f5a66;--fs:16px}
+@media(min-resolution:2dppx){:root{--fs:20px}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ui);color:var(--fg);font:var(--fs)/1.3 PRECINCT,monospace;-webkit-font-smoothing:none;overflow-x:clip}
+h1,h2,h3,p,ul,figure{margin:0;padding:0;font-weight:400}ul{list-style:none}a{color:inherit}
+#app{position:relative;height:94vh;min-height:620px;background:var(--sea);overflow:hidden}
+#view{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;image-rendering:pixelated;display:block}
+#view:active{cursor:grabbing}
+:focus-visible{outline:3px solid var(--wall);outline-offset:1px}
+.w{background:var(--ui);padding:9px}.w>.b{border:2px solid var(--fg);padding:14px 14px 12px}
+#side{position:absolute;left:16px;top:16px;width:328px;max-height:calc(100% - 32px);overflow:auto}
+h1{font:64px/1 MARQUEE,monospace;letter-spacing:0;margin-bottom:6px}
+#mini{display:block;width:100%;image-rendering:pixelated;margin:12px 0;cursor:pointer}
+.r{display:flex;gap:8px;align-items:baseline}.r i{flex:1;border-bottom:2px dotted var(--dim);opacity:.6}.r span{color:var(--dim)}.r b{font-weight:400;overflow-wrap:anywhere;text-align:right}
+button{font:inherit;color:inherit;background:none;border:0;padding:5px 0;cursor:pointer;text-align:left;min-height:32px}
+button:hover,button[aria-pressed=true]{background:var(--fg);color:var(--ui)}
+.row{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:8px}
+#uni{background:var(--wall);color:#fff;padding:8px 12px;margin-top:12px;width:100%}#uni:hover{background:var(--fg)}
+#zoom{position:absolute;right:16px;top:16px}#zoom .b{padding:2px 10px;display:flex;gap:10px}
+#win{position:absolute;right:16px;bottom:16px;width:min(500px,calc(100% - 32px));max-height:70%;overflow:auto}
+#win h2{font:32px/1 MARQUEE,monospace;margin-bottom:10px;overflow-wrap:anywhere}#win .q{border-left:0;margin:10px 0}
+#win canvas{float:left;width:96px;height:160px;image-rendering:pixelated;margin:0 16px 8px 0}
+.notes{max-width:1240px;margin:auto;padding:64px 24px}.notes h2{font:48px/1 MARQUEE,monospace;margin-bottom:18px}
+.notes p{max-width:68ch}.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}.cols li{padding:10px 0;border-top:2px dotted var(--dim)}
+.sheet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px;margin-top:28px}
+.sheet canvas{width:144px;height:144px;image-rendering:pixelated;display:block;margin-bottom:10px}
+section+section{border-top:2px solid var(--fg)}
+@media(max-width:760px){#app{height:auto;display:flex;flex-direction:column}#view{position:static;height:58vh;order:-2;flex:none}#win{order:-1}.sheet{grid-template-columns:repeat(2,minmax(0,1fr))}#side,#win{position:static;width:100%;max-height:none}h1{font-size:48px}#zoom{top:10px;right:10px}.cols{grid-template-columns:minmax(0,1fr)}.notes h2{font-size:32px}#mini{max-width:300px}}
+</style>
+</head>
+<body>
+<main id="app">
+  <canvas id="view" tabindex="0" role="application" aria-label="Mapa do repositório. Arraste ou use as setas para andar, mais e menos para o zoom, clique para abrir um arquivo."></canvas>
+  <div class="w" id="side"><div class="b">
+    <h1>DIALECT</h1><p id="sum" aria-live="polite"></p>
+    <canvas id="mini" aria-hidden="true"></canvas>
+    <div id="tally"></div>
+    <button id="uni">Falar a mesma língua</button>
+    <div class="row" id="layers" role="group" aria-label="Camadas"></div>
+    <div class="row" id="themes" role="group" aria-label="Tema"></div>
+  </div></div>
+  <div class="w" id="zoom"><div class="b"><button id="out" aria-label="Afastar">[ - ]</button><button id="in" aria-label="Aproximar">[ + ]</button></div></div>
+  <div class="w" id="win" hidden><div class="b" id="wb" aria-live="polite"></div></div>
+</main>
+
+<section><div class="notes"><h2>COMO LER A CIDADE</h2>
+  <p>Cada desenho responde por alguma coisa do repositório. Nada é enfeite, fora o capim e as ondas.</p>
+  <div class="sheet" id="sheet"></div></div></section>
+<section><div class="notes cols">
+  <div><h2>DA REFERÊNCIA</h2><ul><li>Mapa em tela cheia, para andar e aproximar.</li><li>Tudo encaixa numa grade de tiles com textura fina.</li><li>Marcos grandes que abrem uma ficha.</li><li>Camadas, minimapa e temas.</li></ul></div>
+  <div><h2>SÓ DO DIALECT</h2><ul><li>A planta sai do git: bairro é pasta, casa é arquivo.</li><li>O chão mostra qual versão manda ali, e o muro vermelho mostra o desacordo.</li><li>Cada versão constrói de um jeito: cúpula, agulha ou bloco.</li><li>Mudar uma versão refaz a cidade na hora. Experimente no package.json.</li></ul></div>
+</div></section>
+<section><div class="notes"><p>Referência de formato: <a href="https://lab.mektxt.com/cardosgraphy/">CarDOSgraphy</a>. Nenhum tile, fonte ou código veio de lá. Letras PRECINCT e MARQUEE, SIL OFL 1.1. A cidade é o secscan no commit <span id="sha"></span>; quem não declara versão herda a do package.json. <a href="v1/">Ver o primeiro mood board</a>.</p></div></section>
+
+<script type="module">
+import * as M from './map.js';
+const $=s=>document.querySelector(s),{T,GW,GH,homes,homeOf,F,SAYS,ver,says,THEMES}=M;
+const view=$('#view'),cx=view.getContext('2d'),W=[document.createElement('canvas'),document.createElement('canvas')];
+const L={ruas:true,casas:true,testes:true,fronteiras:true,nomes:true};
+let theme='Atlas',C=THEMES.Atlas,z=innerWidth<760?1:2,px=0,py=0,sel=null,fr=0;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),nf=n=>n.toLocaleString('pt-BR');
+const row=(a,b)=>`<div class="r"><span>${a}</span><i></i><b>${esc(b)}</b></div>`;
+$('#sha').textContent=M.SHA;
+const base=p=>p.split('/').pop();
+function bake(){M.render(W[0],C,L,0);M.render(W[1],C,L,1);
+  const m=$('#mini');m.width=GW;m.height=GH;mini();
+  const st=document.documentElement.style;for(const k of ['ui','fg','dim','wall','sea'])st.setProperty('--'+k,C[k]);
+  const by={};for(const k in ver)(by[ver[k]]??=[]).push(k);const n=Object.keys(by).length,ar={};F.forEach(f=>ar[says(f)]=(ar[says(f)]||0)+1);
+  $('#sum').textContent=n===1?`${M.NAME} fala uma língua só.`:`${M.NAME} fala ${n} dialetos de Node.`;
+  $('#tally').innerHTML=Object.keys(by).sort().map(v=>row(`Node ${v}`,`${by[v].length} ${by[v].length>1?'declaram':'declara'}`)).join('')+row('Arquivos',nf(F.length));
+  $('#uni').textContent=n===1?'Voltar ao que é hoje':'Falar a mesma língua';
+  $('#layers').innerHTML=Object.keys(L).map(k=>`<button data-k="${k}" role="checkbox" aria-checked="${L[k]}">[${L[k]?'x':' '}] ${k}</button>`).join('');
+  $('#themes').innerHTML=Object.keys(THEMES).map(k=>`<button data-k="${k}" aria-pressed="${k===theme}">[ ${k} ]</button>`).join('');
+  sheet();draw()}
+function mini(){const m=$('#mini'),x=m.getContext('2d');x.imageSmoothingEnabled=false;x.fillStyle=C.sea;x.fillRect(0,0,GW,GH);
+  const bv=M.blocks.map(b=>says(b.files[0]));for(let i=0;i<M.cell.length;i++){const b=M.cell[i];if(b<0)continue;x.fillStyle=M.road[i]===2?C.road2:theme==='Carimbo'?C.t[bv[b]]:C.g[bv[b]];x.fillRect(i%GW,i/GW|0,1,1)}
+  for(const h of homes)if(h.f.path in SAYS){x.fillStyle=C.wall;x.fillRect(h.x,h.y+1,3,3)}
+  x.strokeStyle=C.fg;x.lineWidth=2;const [w,h]=dim();x.strokeRect(px/T,py/T,w/z/T,h/z/T)}
+const dim=()=>[view.clientWidth,view.clientHeight];
+const clamp=()=>{const [w,h]=dim(),sl=innerWidth>760?360/z:0,a=GW*T-w/z,b=GH*T-h/z;px=Math.round(a<-sl?(a-sl)/2:Math.max(-sl,Math.min(a,px)));py=Math.round(b<0?b/2:Math.max(0,Math.min(b,py)))};
+function plate(s,X,Y,bg,fg,font,h){cx.font=`${h}px ${font}`;const w=Math.ceil(cx.measureText(s).width);X=Math.round(X-w/2);Y=Math.round(Y);cx.fillStyle=bg;cx.fillRect(X-6,Y-3,w+12,h+6);cx.fillStyle=fg;cx.fillText(s,X,Y+h*.8)}
+function draw(){const [w,h]=dim(),d=devicePixelRatio||1;if(view.width!==Math.round(w*d)||view.height!==Math.round(h*d)){view.width=Math.round(w*d);view.height=Math.round(h*d)}
+  clamp();cx.setTransform(d,0,0,d,0,0);cx.imageSmoothingEnabled=false;cx.fillStyle=C.sea;cx.fillRect(0,0,w,h);cx.drawImage(W[fr],-px*z,-py*z,GW*T*z,GH*T*z);
+  const S=(x,y)=>[(x*T-px)*z,(y*T-py)*z];
+  if(sel){const c=q=>S(q.x+q.w/2,q.y+q.h/2),[ax,ay]=c(sel);for(const [set,col] of [[sel.f.imp,C.wall],[sel.f.by,C.fg]])for(const j of set){const q=homeOf[F[j].path];if(!q)continue;const [bx,by]=c(q),n=Math.hypot(bx-ax,by-ay)/(5*z);cx.fillStyle=col;for(let i=0;i<n;i++)cx.fillRect(Math.round((ax+(bx-ax)*i/n)/z)*z,Math.round((ay+(by-ay)*i/n)/z)*z,2*z,2*z)}
+    const [X,Y]=S(sel.x,sel.y);cx.strokeStyle=C.wall;cx.lineWidth=2*z;if(sel.lake===undefined)cx.strokeRect(X-2*z,Y-2*z,sel.w*T*z+4*z,sel.h*T*z+4*z)}
+  if(L.nomes){for(const D of M.districts){const [X,Y]=S(D.x,D.y);if(D.files.length>1||z>1&&!(D.files[0].path in SAYS))plate((D.name==='.'?'RAIZ':base(D.name).replace(/_/g,'')).toUpperCase(),X,Y-16,C.fg,C.ui,'MARQUEE',z>1?32:16)}
+    for(const q of homes){if(q.f.path in SAYS){const [X,Y]=S(q.x+1.5,q.y);plate(String(says(q.f)),X,Y-(z>1?38:26)-(z*5),C.wall,'#fff','MARQUEE',z>1?32:16);if(z>1){const [,Y2]=S(0,q.y+5);plate(base(q.f.path).replace('_E_TESTES_SECSCAN',''),X,Y2+5,C.ui,C.fg,'PRECINCT',16)}}
+      else if(q.lake!==undefined&&z>1){const [X,Y]=S(q.x,q.y);plate(q.f.path,X,Y-8,C.ui,C.fg,'PRECINCT',16)}}}
+  mini()}
+function open(q){sel=q;const w=$('#win');if(!q){w.hidden=true;draw();return}const f=q.f,v=says(f),own=f.path in SAYS;
+  $('#wb').innerHTML=`<canvas width="24" height="40"></canvas><h2>${own?'NODE '+v:M.isLock(f.path)?'LOCKFILE':M.isTest(f.path)?'TESTE':'NODE '+v}</h2><p style="overflow-wrap:anywhere">${esc(f.path)}${own&&SAYS[f.path][1]?':'+SAYS[f.path][1]:''}</p>`+
+   (own?`<p class="q">${esc(ver[f.path]===SAYS[f.path][0]?SAYS[f.path][2]:'Mudado aqui no mapa. O arquivo diz '+SAYS[f.path][0]+'.')}</p>`:'')+`<div style="clear:both"></div>`+
+   (f.i>=0?row('Linhas',f.lines?nf(f.lines):'binário')+row('Importa',f.imp.length)+row('Importado por',f.by.length):'')+(own?'':row('Herda de','package.json'))+
+   `<div class="row">${own?[20,22,26].map(n=>`<button data-v="${n}" aria-pressed="${n===v}">[ falar ${n} ]</button>`).join(''):''}<button data-x>[ fechar ]</button></div>`;
+  const x=$('#wb canvas').getContext('2d');if(M.isTest(f.path)){x.setTransform(3,0,0,3,0,12);M.tree(x,0,0,C,f.i%2)}else if(M.isLock(f.path))for(let i=0;i<15;i++)M.sea(x,i%3*8,(i/3|0)*8,i%2,C,0,1);else M.building(x,0,own&&v!==20?6:0,24,own&&v!==20?34:40,v,C);
+  w.hidden=false;draw()}
+$('#wb').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('x' in b.dataset)return open(null);ver[sel.f.path]=+b.dataset.v;bake();open(sel)};
+$('#uni').onclick=()=>{const one=new Set(Object.values(ver)).size===1;for(const k in ver)ver[k]=one?SAYS[k][0]:22;bake();if(sel)open(sel)};
+$('#layers').onclick=e=>{const k=e.target.dataset.k;if(k){L[k]=!L[k];bake();$(`#layers [data-k=${k}]`).focus()}};
+$('#themes').onclick=e=>{const k=e.target.dataset.k;if(k){theme=k;C=THEMES[k];bake();if(sel)open(sel);$(`#themes [data-k=${k}]`).focus()}};
+function zoom(n,mx,my){const [w,h]=dim();mx??=w/2;my??=h/2;n=Math.max(1,Math.min(5,n));const wx=px+mx/z,wy=py+my/z;z=n;px=wx-mx/z;py=wy-my/z;draw()}
+$('#in').onclick=()=>zoom(z+1);$('#out').onclick=()=>zoom(z-1);
+let dr=null;view.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY,px,py,m:0};view.setPointerCapture(e.pointerId)};
+view.onpointermove=e=>{if(!dr)return;const a=e.clientX-dr.x,b=e.clientY-dr.y;if(Math.abs(a)+Math.abs(b)>5)dr.m=1;if(dr.m){px=dr.px-a/z;py=dr.py-b/z;draw()}};
+view.onpointerup=e=>{if(dr&&!dr.m){const r=view.getBoundingClientRect(),i=Math.floor((px+(e.clientX-r.left)/z)/T),j=Math.floor((py+(e.clientY-r.top)/z)/T),o=i>=0&&j>=0&&i<GW&&j<GH?M.occ[j*GW+i]:-1;open(o>=0?homes[o]:null)}dr=null};
+view.onpointercancel=()=>dr=null;
+view.ondblclick=e=>{const r=view.getBoundingClientRect();zoom(z+1,e.clientX-r.left,e.clientY-r.top)};
+view.onkeydown=e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(k){px+=k[0]*64/z;py+=k[1]*64/z;draw()}else if(e.key==='+'||e.key==='=')zoom(z+1);else if(e.key==='-')zoom(z-1);else return;e.preventDefault()};
+addEventListener('keydown',e=>{if(e.key==='Escape')open(null)});
+$('#mini').onclick=e=>{const r=e.target.getBoundingClientRect(),[w,h]=dim();px=(e.clientX-r.left)/r.width*GW*T-w/z/2;py=(e.clientY-r.top)/r.height*GH*T-h/z/2;draw()};
+function sheet(){const S=[
+ ['Marco com cúpula','Declara Node 22.',x=>M.building(x,6,8,24,28,22,C),22],['Marco com agulha','Declara Node 20.',x=>M.building(x,6,1,24,35,20,C),20],['Marco em bloco','Declara Node 26.',x=>M.building(x,6,9,24,27,26,C),26],
+ ['Casa','Um arquivo. Mais linhas, mais andares.',x=>{M.building(x,2,24,8,8,22,C);M.building(x,14,8,14,24,22,C)},22],['Árvore','Um arquivo de teste.',x=>{M.tree(x,4,6,C,0);M.tree(x,20,8,C,1);M.tree(x,10,24,C,1);M.tree(x,25,25,C,0)},22],
+ ['Lago','Um lockfile. Aqui são dois.',x=>{for(let i=0;i<9;i++)M.sea(x,6+i%3*8,6+(i/3|0)*8,i%2,C,0,1)},22],['Muro','Duas versões se encontram.',x=>{for(let j=0;j<5;j++)for(let i=0;i<3;i++)M.ground(x,20+i*8,j*8,20,C);x.fillStyle=C.wall;x.fillRect(18,0,3,36);for(let j=1;j<36;j+=8)x.fillRect(21,j,1,3)},22],
+ ['Ruas','Avenida separa pastas; rua separa quarteirões.',x=>{for(let i=0;i<5;i++){M.street(x,i*8,6,2,C);M.street(x,i*8,22,1,C)}},22]];
+ const el=$('#sheet');el.innerHTML=S.map(s=>`<figure><canvas width="36" height="36"></canvas><h3>${s[0]}</h3><p>${s[1]}</p></figure>`).join('');
+ el.querySelectorAll('canvas').forEach((c,n)=>{const x=c.getContext('2d');for(let j=0;j<5;j++)for(let i=0;i<5;i++)M.ground(x,i*8,j*8,S[n][3],C,(i*7+j*5)%9/9);S[n][2](x)})}
+await Promise.all([document.fonts.load('16px PRECINCT'),document.fonts.load('32px MARQUEE')]);
+{const h=homeOf['TEST_RESULTS.md'],[w,ht]=dim();px=(h.x+2)*T-(innerWidth>760?w*.62:w/2)/z;py=(h.y+6)*T-ht/z/2}
+bake();
+const ro=new ResizeObserver(draw);ro.observe(view);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!document.hidden&&!dr){fr^=1;draw()}},800);
+window.__d={M,open,homeOf};
+</script>
+</body>
+</html>
