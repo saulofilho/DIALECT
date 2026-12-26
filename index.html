@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="dialect">
+<title>DIALECT</title>
+<!-- PRECINCT and MARQUEE fonts: SIL Open Font License 1.1 -->
+<style>
+@font-face{font-family:PRECINCT;src:url(data:font/woff;base64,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)}@font-face{font-family:MARQUEE;src:url(data:font/woff;base64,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)}
+:root{--ui:#fbf7ea;--fg:#122226;--dim:#6b7a78;--wall:#d8232a;--sea:#0f5a66;--fs:16px}
+@media(min-resolution:2dppx){:root{--fs:20px}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ui);color:var(--fg);font:var(--fs)/1.3 PRECINCT,monospace;-webkit-font-smoothing:none;overflow-x:clip}
+h1,h2,h3,p,ul,figure{margin:0;padding:0;font-weight:400}ul{list-style:none}a{color:inherit}
+#app{position:relative;height:100vh;height:100dvh;min-height:560px;background:var(--sea);overflow:hidden}
+#view{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;image-rendering:pixelated;display:block}
+#view:active{cursor:grabbing}
+:focus-visible{outline:3px solid var(--wall);outline-offset:1px}
+.w{background:var(--ui);padding:9px}.w>.b{border:2px solid var(--fg);padding:14px 14px 12px}
+#side{position:absolute;left:16px;top:16px;width:328px;max-height:calc(100% - 32px);overflow:auto}
+h1{font:64px/1 MARQUEE,monospace;letter-spacing:0;margin-bottom:6px}
+#leg{margin-top:12px}#leg canvas{width:32px;height:32px;image-rendering:pixelated;flex:none}#leg div{display:flex;gap:10px;align-items:center;margin-top:4px}[hidden]{display:none!important}
+#mini{display:block;width:100%;image-rendering:pixelated;margin:12px 0;cursor:pointer}
+.r{display:flex;gap:8px;align-items:baseline}.r i{flex:1;border-bottom:2px dotted var(--dim);opacity:.6}.r span{color:var(--dim)}.r b{font-weight:400;overflow-wrap:anywhere;text-align:right}
+button{font:inherit;color:inherit;background:none;border:0;padding:5px 0;cursor:pointer;text-align:left;min-height:32px}
+button:hover,button[aria-pressed=true]{background:var(--fg);color:var(--ui)}
+.row{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:8px}
+#uni{background:var(--wall);color:#fff;padding:8px 12px;margin-top:12px;width:100%}#uni:hover{background:var(--fg)}
+#zoom{position:absolute;right:16px;top:16px}#zoom .b{padding:2px 10px;display:flex;gap:10px}
+#win{position:absolute;right:16px;bottom:16px;width:min(500px,calc(100% - 32px));max-height:70%;overflow:auto}
+#win h2{font:32px/1 MARQUEE,monospace;margin-bottom:10px;overflow-wrap:anywhere}#win .q{border-left:0;margin:10px 0}
+#win canvas{float:left;width:96px;height:160px;image-rendering:pixelated;margin:0 16px 8px 0}
+@media(max-width:760px){#app{height:auto;display:flex;flex-direction:column}#view{position:static;height:58vh;order:-2;flex:none}#win{order:-1}#side,#win{position:static;width:100%;max-height:none}h1{font-size:48px}#zoom{top:10px;right:10px}#mini{max-width:300px}}
+</style>
+<meta name="description" content="Shows where a repository disagrees with itself about the Node version, and draws it as a pixel city.">
+<meta property="og:title" content="DIALECT"><meta property="og:description" content="Shows where a repository disagrees with itself about the Node version, and draws it as a pixel city.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saulofilho.github.io/DIALECT/">
+<meta property="og:image" content="https://saulofilho.github.io/DIALECT/media/map.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23f3c33f' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23f08a6c' d='M0 0h7v16H0z'/%3E%3Cpath fill='%23d8232a' d='M7 0h3v16H7z'/%3E%3C/svg%3E">
+<style>
+#app{height:92vh;height:92dvh}
+.notes{max-width:1240px;margin:auto;padding:64px 24px}.notes h2{font:48px/1 MARQUEE,monospace;margin-bottom:18px}
+.notes p{max-width:66ch}.notes p+p,.notes pre+p{margin-top:14px}
+section+section{border-top:2px solid var(--fg)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.cols li{padding:10px 0;border-top:2px dotted var(--dim)}
+pre{margin:14px 0 0;background:var(--fg);color:var(--ui);font:inherit;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.sheet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px;margin-top:28px}
+.sheet canvas{width:144px;height:144px;image-rendering:pixelated;display:block;margin-bottom:10px}
+@media(max-width:760px){#app{height:auto}.notes{padding:44px 18px}.notes h2{font-size:32px}.cols{grid-template-columns:minmax(0,1fr)}.sheet{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main id="app">
+  <canvas id="view" tabindex="0" role="application" aria-label="Map of the repository. Drag or use the arrow keys to move, plus and minus to zoom, click to open a file."></canvas>
+  <div class="w" id="side"><div class="b">
+    <h1>DIALECT</h1><p id="note" hidden></p><p id="sum" aria-live="polite"></p>
+    <canvas id="mini" aria-hidden="true"></canvas>
+    <div id="tally"></div>
+    <button id="uni">Speak one language</button>
+    <div class="row" id="layers" role="group" aria-label="Layers"></div>
+    <div class="row" id="themes" role="group" aria-label="Theme"></div>
+  </div></div>
+  <div class="w" id="zoom"><div class="b"><button id="out" aria-label="Zoom out">[ - ]</button><button id="in" aria-label="Zoom in">[ + ]</button></div></div>
+  <div class="w" id="win" hidden><div class="b" id="wb" aria-live="polite"></div></div>
+</main>
+<section><div class="notes cols">
+  <div><h2>ONE REPOSITORY, SEVERAL DIALECTS</h2>
+    <p>The docs say Node 22, the deploy runs 20, your laptop has 26. DIALECT reads every file that names a Node version and shows where they disagree.</p>
+    <p>The city above is a real repository, <a href="https://github.com/saulofilho/secscan">secscan</a>, with 384 files. Drag to walk, click a tower to change its version, and watch the walls move.</p></div>
+  <div><h2>RUN IT ON YOURS</h2>
+    <pre>git clone https://github.com/saulofilho/DIALECT
+cd DIALECT
+node bin/dialect.mjs ../your-repo
+node bin/dialect.mjs ../your-repo --map</pre>
+    <p>The first command answers in the terminal and exits with 1 on disagreement, so it works in CI. The second writes this map as one HTML file that opens offline. It needs Node 22 or later and has no dependencies.</p></div>
+</div></section>
+<section><div class="notes"><h2>HOW TO READ THE CITY</h2>
+  <p>Every drawing stands for something in the repository, apart from the grass and the waves.</p>
+  <div class="sheet" id="sheet"></div></div></section>
+<section><div class="notes cols">
+  <div><h2>WHAT IT READS</h2><ul><li>.nvmrc, .node-version, .tool-versions, mise and Netlify files.</li><li>package.json: engines, devEngines, volta and @types/node.</li><li>Dockerfiles, compose files and CI, including matrices.</li><li>Phrases such as "Node.js 22" in Markdown.</li></ul></div>
+  <div><h2>WHAT IT LETS PASS</h2><ul><li>Ranges that overlap: "&gt;=20" and "22" agree.</li><li>Code examples, changelogs and quotations. They are listed, not counted.</li><li>Files you name in .dialectignore, such as old test reports.</li><li>The Node on your own machine: shown as an island, never a failure.</li></ul></div>
+</div></section>
+<section><div class="notes"><p><a href="https://github.com/saulofilho/DIALECT">Code on GitHub</a>. <a href="moodboard/">Mood board</a>. Format inspired by <a href="https://lab.mektxt.com/cardosgraphy/">CarDOSgraphy</a>; no tile, font or code came from there. PRECINCT and MARQUEE fonts, SIL OFL 1.1.</p></div></section>
+<script id="city" type="application/json">{"NAME":"secscan","SHA":"4ca6c22","TOTAL":384,"FILES":[[".env.example",13,[]],[".github/workflows/deploy.yml",56,[]],[".gitignore",34,[]],["AUDITORIA_E_TESTES_SECSCAN.md",418,[]],["README.en.md",79,[]],["README.md",624,[]],["TEST_RESULTS.md",418,[]],["bin/secscan.js",16,[]],["bun.lock",921,[]],["docs/local-use.md",246,[]],["docs/uso-local.md",246,[]],["favicon.ico",0,[]],["favicon.svg",0,[]],["index.html",81,[]],["metadata.json",8,[]],["og-image.jpg",0,[]],["package-lock.json",4478,[]],["package.json",51,[]],["public/404.html",25,[]],["public/ads.txt",4,[]],["public/favicon.ico",0,[]],["public/favicon.svg",0,[]],["public/og-image.jpg",0,[]],["public/og-image.png",0,[]],["public/thumb.jpg",0,[]],["public/thumb.png",0,[]],["run_full_test_suite.ts",1005,[334,299,338,325,337,313,280,355,335,283,290,286,318,351,344,296,298,316,319,281,287,362,309,312]],["scripts/generate-component-tests.mjs",323,[]],["server.ts",2228,[309,327,359,305,29]],["server/gitHistory.ts",79,[308]],["src/App.tsx",2901,[72,53,117,114,35,77,57,51,43,41,65,92,153,69,120,131,155,146,70,45,79,142,116,85,119,132,123,49,88,87,86,62,76,61,152,115,74,108,73,36,38,54,107,63,139,39,125,89,52,90,91,147,83,46,121,48,44,78,133,141,80,143,68,34,37,71,144,279,309,312,356,299,334,338,366,325,343,352,342,362]],["src/assets/images/secscan_social_preview_1791767451046.jpg",0,[]],["src/assets/images/secscan_social_thumb_1791767152355.jpg",0,[]],["src/cli/secscan.ts",611,[299,337,313,303,319,344,318,351,290,286,335,287,289,366]],["src/components/AnalyticsDashboardModal.tsx",4286,[279,366]],["src/components/ApiPathsView.tsx",299,[366,319]],["src/components/ApiSecurityView.tsx",318,[366,280]],["src/components/AppModulesHub.tsx",1282,[366,312]],["src/components/AsocSlaDashboard.tsx",336,[366,281]],["src/components/AutoRemediationView.tsx",1102,[366,283,353]],["src/components/BreachHeatmap.tsx",1017,[366]],["src/components/CiCdIntegrationView.tsx",287,[366,111,118,67]],["src/components/CiCdPipelineHealthWidget.tsx",644,[366,285,154,352]],["src/components/CliTerminalView.tsx",268,[366,338]],["src/components/CloudIamSecurityView.tsx",302,[286,375]],["src/components/CommandPaletteModal.tsx",1120,[366,312]],["src/components/ComplianceAuditView.tsx",813,[366,287]],["src/components/ComplianceReadinessPanel.tsx",771,[366,287]],["src/components/ContainerSecurityView.tsx",398,[290,375,366]],["src/components/CrowdStrikeSuiteView.tsx",1052,[366,352]],["src/components/CtiVulnerabilityHeatmap.tsx",930,[366,292,312]],["src/components/CustomRulesView.tsx",653,[366,95,96]],["src/components/CyberThreatIntelHubView.tsx",998,[366,293,137]],["src/components/DashboardOverview.tsx",2572,[366,138,40,148,127,149,150,113,106,105,84,102,98,134,42,118,312,101,47,82,124,93,109,110,94,112,129,128,151,122,66,100,329,120,343,352]],["src/components/DastFuzzerView.tsx",2010,[366,296,295]],["src/components/DataFlowAttackPathPanel.tsx",379,[282]],["src/components/DataFlowDeltaPanel.tsx",493,[366]],["src/components/DataFlowGraphView.tsx",2476,[366,58,60,59,297,56,282,55]],["src/components/DataFlowSettingsPanel.tsx",475,[366]],["src/components/DataFlowTaintLegend.tsx",571,[366]],["src/components/DataFlowTutorialOverlay.tsx",524,[]],["src/components/DnsSecuritySuiteView.tsx",701,[366,367,300]],["src/components/EdrSuiteView.tsx",1379,[366,368,302]],["src/components/EntropySecretsView.tsx",367,[366,303,308,347]],["src/components/ErrorBoundary.tsx",73,[]],["src/components/ExportModal.tsx",512,[366,338,329]],["src/components/FindingRiskScoreTable.tsx",498,[366]],["src/components/GitHubWorkflowTemplateGenerator.tsx",856,[366,352]],["src/components/GitignoreAuditModal.tsx",743,[366,309,347]],["src/components/GlobalIgnoreModal.tsx",505,[366,338]],["src/components/GlobalScanProgressBar.tsx",291,[366]],["src/components/GoogleAdBanner.tsx",179,[278]],["src/components/Header.tsx",1155,[366,312,81,37,278]],["src/components/IacSecurityView.tsx",303,[366,313]],["src/components/IastSuiteView.tsx",732,[366,369,314,75]],["src/components/IastTaintFlowVisualizer.tsx",784,[369]],["src/components/IdsIpsSuiteView.tsx",724,[366,370,315]],["src/components/JsMinerView.tsx",531,[366]],["src/components/JwtTokenInspectorView.tsx",352,[318,375]],["src/components/KeyboardShortcutsModal.tsx",262,[]],["src/components/LandingPage.tsx",1257,[312,347,81,71,366]],["src/components/LanguageSwitcher.tsx",187,[312]],["src/components/LastFiveScansTrend.tsx",593,[366,352]],["src/components/LlmSecurityView.tsx",623,[320,366]],["src/components/MitigationSuggestionsPanel.tsx",676,[366,352]],["src/components/MttrMiniTrendlineChart.tsx",2185,[366,146,352,342]],["src/components/NgfwSuiteView.tsx",807,[366,371,322]],["src/components/NiktoWebScannerView.tsx",667,[366,372,323]],["src/components/NmapNetworkSuiteView.tsx",841,[366,373,324]],["src/components/PipelineFlowArchitectView.tsx",1599,[366,330]],["src/components/PolicyAsCodeView.tsx",1310,[366,325]],["src/components/ProSecurityToolsView.tsx",1113,[366,349,284,348,321,341,354,301,294,291,331]],["src/components/QuickTourModal.tsx",374,[]],["src/components/RecentScansHistory.tsx",719,[366,352]],["src/components/RecentScansList.tsx",862,[366,312]],["src/components/RegexRuleBuilder.tsx",1044,[366]],["src/components/RegexSandbox.tsx",1351,[366,332,97]],["src/components/RegexUnitTestLibrary.tsx",597,[366,332,352]],["src/components/RemediationRoadmapCard.tsx",1132,[366,343,352,99]],["src/components/ResolutionSpeedSparkline.tsx",1434,[366,352]],["src/components/RiskMatrix2x2.tsx",1142,[366,352]],["src/components/RiskMitigationStrategies.tsx",1214,[366,352]],["src/components/RiskReductionRoadmap.tsx",942,[366,338]],["src/components/RiskScoreHistoryLineChart.tsx",1113,[366,352,338]],["src/components/RiskScoreSparkline.tsx",592,[352,338,146]],["src/components/RiskThresholdConfigPanel.tsx",1171,[366]],["src/components/RiskTrendChart.tsx",1284,[366,352,338]],["src/components/SbomGeneratorView.tsx",248,[366,335,337]],["src/components/ScaSecurityView.tsx",412,[366,337]],["src/components/ScanHistoryChart.tsx",1209,[366,352,93]],["src/components/ScanHistoryList.tsx",332,[366]],["src/components/ScanScheduleManager.tsx",700,[366,339,352]],["src/components/ScanSpeedometerGauge.tsx",692,[366,352]],["src/components/ScanTrendLineChart.tsx",794,[366,352,338]],["src/components/ScannerView.tsx",815,[366,120,343,126,333,136,135,312]],["src/components/SdwanSuiteView.tsx",568,[366,374,340]],["src/components/SecScanMttrConfigModal.tsx",420,[366,342]],["src/components/SecScanTrendDashboard.tsx",1369,[366]],["src/components/SecScanWorkflowModal.tsx",832,[366]],["src/components/SecurityFrameworksHub.tsx",1424,[366,306,352]],["src/components/SecurityGlossary.tsx",733,[343,366]],["src/components/SecurityHeadersView.tsx",380,[344,375]],["src/components/SecurityImpactPanel.tsx",550,[366,338,329]],["src/components/SecurityOnionSocView.tsx",1543,[366,352]],["src/components/SecurityPostureSummary.tsx",843,[366,352]],["src/components/SecurityRefactoringAssistantView.tsx",944,[366,345]],["src/components/SecurityRemediationWikiModal.tsx",793,[333,366]],["src/components/SecurityRiskCalculator.tsx",1031,[366,352]],["src/components/SecurityRiskHeatmapCard.tsx",1051,[366]],["src/components/SeverityDonutChart.tsx",278,[366]],["src/components/ShareLinkModal.tsx",223,[312]],["src/components/SnippetHighlighter.tsx",264,[]],["src/components/SocCommandCenterView.tsx",683,[366,350]],["src/components/SsrfValidatorView.tsx",258,[351,375]],["src/components/StrategicRemediationPlan.tsx",1315,[366,333,343,352]],["src/components/SuggestedFixModal.tsx",375,[366,353]],["src/components/SuggestedFixPanel.tsx",372,[366,353]],["src/components/ThreatHeatmap.tsx",1954,[366,293,328,292,50,312]],["src/components/ThreatIntelligenceDashboard.tsx",521,[366,327]],["src/components/ThreatModelingView.tsx",425,[366,355]],["src/components/Toaster.tsx",192,[356]],["src/components/ToolGuideModal.tsx",331,[357]],["src/components/Tooltip.tsx",326,[366,342]],["src/components/UrlIngestModal.tsx",313,[366,312,347,356]],["src/components/UserSettingsDrawer.tsx",517,[312,278,352]],["src/components/ValidationRunsSparkline.tsx",286,[352,146]],["src/components/ValidationSeverityDonutChart.tsx",289,[104]],["src/components/VisualSoarPlaybookView.tsx",836,[349,366]],["src/components/VulnerabilityHeatmap.tsx",1641,[366]],["src/components/VulnerabilitySeverityPieChart.tsx",726,[366]],["src/components/VulnerabilityTrendChart.tsx",541,[366]],["src/components/VulnerabilityTypeBarChart.tsx",444,[366]],["src/components/WafSuiteView.tsx",746,[366,376,360]],["src/components/WelcomeWorkspaceModal.tsx",187,[]],["src/components/WorkflowScanLogsModal.tsx",460,[366,352]],["src/components/WorkspaceFilesMetaPopover.tsx",1930,[366,352]],["src/components/__tests__/AnalyticsDashboardModal.test.tsx",12,[364,34]],["src/components/__tests__/ApiPathsView.test.tsx",12,[364,35]],["src/components/__tests__/ApiSecurityView.test.tsx",12,[364,36]],["src/components/__tests__/AppModulesHub.test.tsx",12,[364,37]],["src/components/__tests__/AsocSlaDashboard.test.tsx",12,[364,38]],["src/components/__tests__/AutoRemediationView.test.tsx",12,[364,39]],["src/components/__tests__/BreachHeatmap.test.tsx",12,[364,40]],["src/components/__tests__/CiCdIntegrationView.test.tsx",12,[364,41]],["src/components/__tests__/CiCdPipelineHealthWidget.test.tsx",12,[364,42]],["src/components/__tests__/CliTerminalView.test.tsx",12,[364,43]],["src/components/__tests__/CloudIamSecurityView.test.tsx",12,[364,44]],["src/components/__tests__/CommandPaletteModal.test.tsx",12,[364,45]],["src/components/__tests__/ComplianceAuditView.test.tsx",12,[364,46]],["src/components/__tests__/ComplianceReadinessPanel.test.tsx",12,[364,47]],["src/components/__tests__/ContainerSecurityView.test.tsx",12,[364,48]],["src/components/__tests__/CrowdStrikeSuiteView.test.tsx",12,[364,49]],["src/components/__tests__/CtiVulnerabilityHeatmap.test.tsx",12,[364,50]],["src/components/__tests__/CustomRulesView.test.tsx",12,[364,51]],["src/components/__tests__/CyberThreatIntelHubView.test.tsx",12,[364,52]],["src/components/__tests__/DashboardOverview.test.tsx",12,[364,53]],["src/components/__tests__/DastFuzzerView.test.tsx",12,[364,54]],["src/components/__tests__/DataFlowAttackPathPanel.test.tsx",12,[364,55]],["src/components/__tests__/DataFlowDeltaPanel.test.tsx",12,[364,56]],["src/components/__tests__/DataFlowGraphView.test.tsx",12,[364,57]],["src/components/__tests__/DataFlowSettingsPanel.test.tsx",12,[364,58]],["src/components/__tests__/DataFlowTaintLegend.test.tsx",12,[364,59]],["src/components/__tests__/DataFlowTutorialOverlay.test.tsx",12,[364,60]],["src/components/__tests__/DnsSecuritySuiteView.test.tsx",12,[364,61]],["src/components/__tests__/EdrSuiteView.test.tsx",12,[364,62]],["src/components/__tests__/EntropySecretsView.test.tsx",12,[364,63]],["src/components/__tests__/ErrorBoundary.test.tsx",28,[364,64]],["src/components/__tests__/ExportModal.test.tsx",12,[364,65]],["src/components/__tests__/FindingRiskScoreTable.test.tsx",12,[364,66]],["src/components/__tests__/GitHubWorkflowTemplateGenerator.test.tsx",12,[364,67]],["src/components/__tests__/GitignoreAuditModal.test.tsx",12,[364,68]],["src/components/__tests__/GlobalIgnoreModal.test.tsx",12,[364,69]],["src/components/__tests__/GlobalScanProgressBar.test.tsx",12,[364,70]],["src/components/__tests__/GoogleAdBanner.test.tsx",47,[364,71]],["src/components/__tests__/Header.test.tsx",12,[364,72]],["src/components/__tests__/IacSecurityView.test.tsx",12,[364,73]],["src/components/__tests__/IastSuiteView.test.tsx",12,[364,74]],["src/components/__tests__/IastTaintFlowVisualizer.test.tsx",12,[364,75]],["src/components/__tests__/IdsIpsSuiteView.test.tsx",12,[364,76]],["src/components/__tests__/JsMinerView.test.tsx",12,[364,77]],["src/components/__tests__/JwtTokenInspectorView.test.tsx",12,[364,78]],["src/components/__tests__/KeyboardShortcutsModal.test.tsx",12,[364,79]],["src/components/__tests__/LandingPage.test.tsx",12,[364,80]],["src/components/__tests__/LanguageSwitcher.test.tsx",12,[364,81]],["src/components/__tests__/LastFiveScansTrend.test.tsx",12,[364,82]],["src/components/__tests__/LlmSecurityView.test.tsx",12,[364,83]],["src/components/__tests__/MitigationSuggestionsPanel.test.tsx",12,[364,84]],["src/components/__tests__/MttrMiniTrendlineChart.test.tsx",18,[364,85]],["src/components/__tests__/NgfwSuiteView.test.tsx",12,[364,86]],["src/components/__tests__/NiktoWebScannerView.test.tsx",12,[364,87]],["src/components/__tests__/NmapNetworkSuiteView.test.tsx",12,[364,88]],["src/components/__tests__/PipelineFlowArchitectView.test.tsx",12,[364,89]],["src/components/__tests__/PolicyAsCodeView.test.tsx",12,[364,90]],["src/components/__tests__/ProSecurityToolsView.test.tsx",12,[364,91]],["src/components/__tests__/QuickTourModal.test.tsx",12,[364,92]],["src/components/__tests__/RecentScansHistory.test.tsx",12,[364,93]],["src/components/__tests__/RecentScansList.test.tsx",18,[364,94]],["src/components/__tests__/RegexRuleBuilder.test.tsx",12,[364,95]],["src/components/__tests__/RegexSandbox.test.tsx",12,[364,96]],["src/components/__tests__/RegexUnitTestLibrary.test.tsx",12,[364,97]],["src/components/__tests__/RemediationRoadmapCard.test.tsx",12,[364,98]],["src/components/__tests__/ResolutionSpeedSparkline.test.tsx",12,[364,99]],["src/components/__tests__/RiskMatrix2x2.test.tsx",12,[364,100]],["src/components/__tests__/RiskMitigationStrategies.test.tsx",12,[364,101]],["src/components/__tests__/RiskReductionRoadmap.test.tsx",12,[364,102]],["src/components/__tests__/RiskScoreHistoryLineChart.test.tsx",12,[364,103]],["src/components/__tests__/RiskScoreSparkline.test.tsx",12,[364,104]],["src/components/__tests__/RiskThresholdConfigPanel.test.tsx",12,[364,105]],["src/components/__tests__/RiskTrendChart.test.tsx",18,[364,106]],["src/components/__tests__/SbomGeneratorView.test.tsx",12,[364,107]],["src/components/__tests__/ScaSecurityView.test.tsx",12,[364,108]],["src/components/__tests__/ScanHistoryChart.test.tsx",12,[364,109]],["src/components/__tests__/ScanHistoryList.test.tsx",12,[364,110]],["src/components/__tests__/ScanScheduleManager.test.tsx",12,[364,111]],["src/components/__tests__/ScanSpeedometerGauge.test.tsx",12,[364,112]],["src/components/__tests__/ScanTrendLineChart.test.tsx",12,[364,113]],["src/components/__tests__/ScannerView.test.tsx",12,[364,114]],["src/components/__tests__/SdwanSuiteView.test.tsx",12,[364,115]],["src/components/__tests__/SecScanMttrConfigModal.test.tsx",12,[364,116]],["src/components/__tests__/SecScanTrendDashboard.test.tsx",12,[364,117]],["src/components/__tests__/SecScanWorkflowModal.test.tsx",12,[364,118]],["src/components/__tests__/SecurityFrameworksHub.test.tsx",12,[364,119]],["src/components/__tests__/SecurityGlossary.test.tsx",24,[364,120]],["src/components/__tests__/SecurityHeadersView.test.tsx",12,[364,121]],["src/components/__tests__/SecurityImpactPanel.test.tsx",12,[364,122]],["src/components/__tests__/SecurityOnionSocView.test.tsx",12,[364,123]],["src/components/__tests__/SecurityPostureSummary.test.tsx",12,[364,124]],["src/components/__tests__/SecurityRefactoringAssistantView.test.tsx",12,[364,125]],["src/components/__tests__/SecurityRemediationWikiModal.test.tsx",12,[364,126]],["src/components/__tests__/SecurityRiskCalculator.test.tsx",12,[364,127]],["src/components/__tests__/SecurityRiskHeatmapCard.test.tsx",12,[364,128]],["src/components/__tests__/SeverityDonutChart.test.tsx",12,[364,129]],["src/components/__tests__/ShareLinkModal.test.tsx",12,[364,130]],["src/components/__tests__/SnippetHighlighter.test.tsx",12,[364,131]],["src/components/__tests__/SocCommandCenterView.test.tsx",12,[364,132]],["src/components/__tests__/SsrfValidatorView.test.tsx",12,[364,133]],["src/components/__tests__/StrategicRemediationPlan.test.tsx",12,[364,134]],["src/components/__tests__/SuggestedFixModal.test.tsx",12,[364,135]],["src/components/__tests__/SuggestedFixPanel.test.tsx",12,[364,136]],["src/components/__tests__/ThreatHeatmap.test.tsx",12,[364,137]],["src/components/__tests__/ThreatIntelligenceDashboard.test.tsx",12,[364,138]],["src/components/__tests__/ThreatModelingView.test.tsx",12,[364,139]],["src/components/__tests__/Toaster.test.tsx",12,[364,140]],["src/components/__tests__/ToolGuideModal.test.tsx",12,[364,141]],["src/components/__tests__/Tooltip.test.tsx",18,[364,142]],["src/components/__tests__/UrlIngestModal.test.tsx",12,[364,143]],["src/components/__tests__/ValidationRunsSparkline.test.tsx",12,[364,145]],["src/components/__tests__/ValidationSeverityDonutChart.test.tsx",12,[364,146]],["src/components/__tests__/VisualSoarPlaybookView.test.tsx",12,[364,147]],["src/components/__tests__/VulnerabilityHeatmap.test.tsx",12,[364,148]],["src/components/__tests__/VulnerabilitySeverityPieChart.test.tsx",12,[364,149]],["src/components/__tests__/VulnerabilityTrendChart.test.tsx",12,[364,150]],["src/components/__tests__/VulnerabilityTypeBarChart.test.tsx",12,[364,151]],["src/components/__tests__/WafSuiteView.test.tsx",12,[364,152]],["src/components/__tests__/WelcomeWorkspaceModal.test.tsx",12,[364,153]],["src/components/__tests__/WorkflowScanLogsModal.test.tsx",12,[364,154]],["src/components/__tests__/WorkspaceFilesMetaPopover.test.tsx",12,[364,155]],["src/index.css",94,[]],["src/lib/adManager.ts",87,[352]],["src/lib/analyticsTracker.ts",570,[]],["src/lib/apiSecurityScanner.ts",272,[366]],["src/lib/asocManager.ts",154,[366]],["src/lib/attackPathEngine.ts",480,[366]],["src/lib/autoRemediator.ts",394,[366]],["src/lib/basEngine.ts",236,[]],["src/lib/cicdPipelineData.ts",720,[366,352]],["src/lib/cloudIamEngine.ts",368,[375]],["src/lib/complianceEngine.ts",602,[366]],["src/lib/consoleWorkspace.test.ts",18,[305,289]],["src/lib/consoleWorkspace.ts",566,[305,299,338,319,316,298,280,283,345,314,324,323,360,322,315,300,340,302,349,284,348,321,341,354,301,294,291,331,327,292,355,325,306,281,320,330,285,350,366]],["src/lib/containerSecurityEngine.ts",482,[375]],["src/lib/cspmEngine.ts",70,[]],["src/lib/ctiHeatmapEngine.ts",527,[366,293]],["src/lib/cyberThreatIntelEngine.ts",752,[366]],["src/lib/darkWebEngine.ts",68,[]],["src/lib/dastSchedulerEngine.ts",732,[296]],["src/lib/dastSimulator.ts",308,[]],["src/lib/dataFlowDelta.ts",482,[366]],["src/lib/dataFlowGraphEngine.ts",636,[366]],["src/lib/defaultRules.ts",197,[366]],["src/lib/dnsEngine.ts",191,[367]],["src/lib/easmEngine.ts",84,[]],["src/lib/edrEngine.ts",375,[368]],["src/lib/entropyScanner.ts",147,[366]],["src/lib/featureRegistry.test.ts",21,[305]],["src/lib/featureRegistry.ts",60,[]],["src/lib/frameworksData.ts",645,[366]],["src/lib/gitHistoryScanner.test.ts",44,[308]],["src/lib/gitHistoryScanner.ts",134,[366,299,303]],["src/lib/gitignoreAuditor.ts",588,[]],["src/lib/hashes.test.ts",31,[311]],["src/lib/hashes.ts",206,[]],["src/lib/i18nContext.tsx",1537,[352]],["src/lib/iacScanner.ts",468,[366]],["src/lib/iastEngine.ts",442,[369,366]],["src/lib/idsEngine.ts",229,[370]],["src/lib/jsMinerEngine.ts",452,[366]],["src/lib/jwtInspectorEngine.test.ts",38,[318]],["src/lib/jwtInspectorEngine.ts",363,[375,311]],["src/lib/linkFinderEngine.ts",358,[366]],["src/lib/llmSecurityEngine.ts",485,[]],["src/lib/malwareSandboxEngine.ts",173,[311]],["src/lib/ngfwEngine.ts",251,[371,366]],["src/lib/niktoEngine.ts",306,[372,366]],["src/lib/nmapEngine.ts",471,[373,366]],["src/lib/opaPolicyEngine.ts",1158,[366]],["src/lib/osintThreatFeedsData.test.ts",21,[327]],["src/lib/osintThreatFeedsData.ts",386,[366]],["src/lib/otxGeoEngine.ts",1013,[366,293,327]],["src/lib/pdfReportGenerator.ts",507,[366]],["src/lib/pipelineFlowEngine.ts",636,[366]],["src/lib/pkiEngine.ts",109,[]],["src/lib/regexUnitTestManager.ts",458,[366,352]],["src/lib/remediationWikiData.ts",1423,[366]],["src/lib/sampleFiles.ts",511,[366,362]],["src/lib/sbomGenerator.ts",291,[366,337]],["src/lib/scaScanner.test.ts",62,[366,337]],["src/lib/scaScanner.ts",703,[366,355]],["src/lib/scanner.ts",1805,[366,319,316,298,333,314,325]],["src/lib/scheduleUtils.ts",214,[366]],["src/lib/sdwanEngine.ts",291,[374]],["src/lib/secretsVaultEngine.ts",129,[]],["src/lib/secscanConfig.ts",255,[366,352]],["src/lib/securityGlossary.ts",397,[366]],["src/lib/securityHeadersEngine.ts",321,[375]],["src/lib/securityRefactoringData.ts",980,[366]],["src/lib/serverApi.test.ts",19,[347]],["src/lib/serverApi.ts",25,[]],["src/lib/sigmaEngine.ts",241,[]],["src/lib/soarEngine.ts",305,[]],["src/lib/socCommandEngine.ts",286,[366]],["src/lib/ssrfValidatorEngine.ts",249,[375]],["src/lib/storage.ts",71,[]],["src/lib/suggestedFixService.ts",170,[366]],["src/lib/supplyChainEngine.ts",154,[]],["src/lib/threatModeler.ts",260,[366]],["src/lib/toastContext.tsx",182,[]],["src/lib/toolGuideData.ts",1403,[]],["src/lib/urlIngestGuard.test.ts",55,[359]],["src/lib/urlIngestGuard.ts",154,[]],["src/lib/wafEngine.ts",247,[376]],["src/lib/workspaceRiskScore.test.ts",31,[338]],["src/lib/workspaceValidator.ts",301,[]],["src/main.tsx",31,[30,64,312,356,140,277]],["src/test/renderWithProviders.tsx",17,[312,356]],["src/test/setup.ts",119,[]],["src/types.ts",1267,[]],["src/types/dns.ts",72,[]],["src/types/edr.ts",116,[]],["src/types/iast.ts",121,[366]],["src/types/ids.ts",69,[]],["src/types/ngfw.ts",73,[]],["src/types/nikto.ts",85,[]],["src/types/nmap.ts",112,[366]],["src/types/sdwan.ts",69,[]],["src/types/securityTools.ts",199,[]],["src/types/waf.ts",78,[]],["src/vite-env.d.ts",11,[]],["thumb.jpg",0,[]],["thumb.png",0,[]],["tsconfig.json",27,[]],["vercel.json",12,[]],["vite.config.ts",23,[]],["vitest.config.ts",33,[]]],"SAYS":{".github/workflows/deploy.yml":[{"set":[22],"line":28,"text":"node-version: 22","kind":"ci"}],"AUDITORIA_E_TESTES_SECSCAN.md":[{"set":[20],"line":4,"text":"Ambiente: Node.js v20 (Linux x86_64) | SecScan AppSec Suite v2.5.0","kind":"prose"}],"README.en.md":[{"set":[22],"line":20,"text":"You need Node.js 22 and npm.","kind":"prose"}],"README.md":[{"set":[22],"line":25,"text":"O requisito é Node.js 22 e npm.","kind":"prose"}],"TEST_RESULTS.md":[{"set":[20],"line":4,"text":"Ambiente: Node.js v20 (Linux x86_64) | SecScan AppSec Suite v2.5.0","kind":"prose"}],"docs/local-use.md":[{"set":[22],"line":5,"text":"The process needs Node.js 22 and npm.","kind":"prose"}],"docs/uso-local.md":[{"set":[22],"line":5,"text":"O que o processo precisa é Node.js 22 e npm.","kind":"prose"}],"package.json":[{"set":[22],"line":38,"text":"\"@types/node\": \"^22.14.0\"","kind":"types"}],"this machine":[{"set":[26],"line":0,"text":"node -v says v26.13.1","kind":"machine"}]}}</script>
+<script type="module">
+// A declaration becomes the set of major versions it accepts.
+// "22" accepts only 22; ">=20" accepts 20 and up; "18 || 20" accepts both.
+const MAX = 60;
+const ALL = Array.from({ length: MAX + 1 }, (_, i) => i);
+const LTS = { argon: 4, boron: 6, carbon: 8, dubnium: 10, erbium: 12, fermium: 14, gallium: 16, hydrogen: 18, iron: 20, jod: 22, krypton: 24 };
+
+const num = (s) => {
+  const m = /^[v=]*(\d+|[x*])(?:\.(\d+|[x*]))?(?:\.(\d+|[x*]))?/i.exec(s);
+  if (!m) return null;
+  const n = (v) => (v === undefined || /[x*]/i.test(v) ? null : +v);
+  return { major: n(m[1]), minor: n(m[2]), patch: n(m[3]) };
+};
+
+function comparator(op, v) {
+  const { major: M, minor, patch } = v;
+  if (M === null) return () => true;
+  // "<22" and "<22.0.0" exclude all of 22; "<22.5" still accepts part of it
+  const zero = !minor && !patch;
+  switch (op) {
+    case ">=": return (m) => m >= M;
+    case ">": return (m) => (minor === null ? m > M : m >= M);
+    case "<": return (m) => (zero ? m < M : m <= M);
+    case "<=": return (m) => m <= M;
+    default: return (m) => m === M; // ^, ~, = and a bare version
+  }
+}
+
+/** Returns the accepted majors, "float" if the version moves over time, or null if it is not a version. */
+function parse(raw) {
+  const s = String(raw).trim().replace(/^["']|["']$/g, "").toLowerCase();
+  if (!s) return null;
+  if (/^(\*|x|latest|current|node|stable|system|lts|lts\/\*|lts\/-\d+)$/.test(s)) return "float";
+  const code = s.replace(/^lts\//, "");
+  if (code in LTS) return [LTS[code]];
+  const tests = [];
+  for (const part of s.split("||")) {
+    const p = part.trim().replace(/(>=|<=|>|<|\^|~|=)\s+/g, "$1");
+    if (!p) return null;
+    const hy = /^(\S+)\s+-\s+(\S+)$/.exec(p);
+    const words = hy ? [">=" + hy[1], "<=" + hy[2]] : p.split(/[\s,]+/);
+    const fs = [];
+    for (const w of words) {
+      const m = /^(>=|<=|>|<|\^|~|=)?(v?[\dx*][\w.*+-]*)$/.exec(w);
+      const v = m && num(m[2]);
+      if (!v) return null;
+      fs.push(comparator(m[1], v));
+    }
+    tests.push((n) => fs.every((f) => f(n)));
+  }
+  const set = ALL.filter((n) => tests.some((t) => t(n)));
+  if (set.length === ALL.length) return "float";
+  return set.length ? set : null;
+}
+
+/** Short text for a set: "22", "18, 20", "20 or later". */
+function label(set) {
+  if (set.length === 1) return String(set[0]);
+  const run = set.every((n, i) => !i || n === set[i - 1] + 1);
+  if (run && set.at(-1) === MAX) return `${set[0]} or later`;
+  if (run && set[0] === 0) return `up to ${set.at(-1)}`;
+  return run && set.length > 2 ? `${set[0]} to ${set.at(-1)}` : set.join(", ");
+}
+
+/** Smallest list of versions that satisfies everyone. A single version means agreement. */
+function dialects(sets) {
+  const picked = [...new Set(sets.filter((s) => s.length === 1).map((s) => s[0]))];
+  let left = sets.filter((s) => !s.some((n) => picked.includes(n)));
+  while (left.length) {
+    let best = -1, score = 0;
+    for (const n of ALL) { const k = left.filter((s) => s.includes(n)).length; if (k > score) { score = k; best = n; } }
+    picked.push(best);
+    left = left.filter((s) => !s.includes(best));
+  }
+  return picked.sort((a, b) => a - b);
+}
+
+// A repository as a city of 8 px tiles. Tiles and plan are our own.
+
+/** Takes the data from src/city.mjs and returns the plan, who says what, and the drawing. */
+function makeCity({NAME,SHA,FILES,SAYS}){
+const W0=3326.5, T=8, RX=20, RY=18, ME='this machine';
+// ---------- who says what ----------
+// SAYS: path -> [{set, line, text, kind}]; the first one is the main one
+const ver=Object.fromEntries(Object.entries(SAYS).map(([k,v])=>[k,v[0].set]));
+const RANK=['manager','engines','env','image','types','ci','prose','badge'];
+const dirOf=p=>p.split('/').slice(0,-1).join('/')||'.';
+const near={},rank=k=>RANK.indexOf(SAYS[k][0].kind);let boss=null;
+for(const k in SAYS){if(k===ME)continue;if(boss===null||rank(k)<rank(boss))boss=k;
+  if(rank(k)<5){const d=dirOf(k);if(!near[d]||rank(k)<rank(near[d]))near[d]=k}}
+// files that declare nothing inherit the nearest declaration, walking up the folders
+const heir={};function inherit(d){if(d in heir)return heir[d];return heir[d]=near[d]??(d==='.'?boss:inherit(dirOf(d)))}
+let picked=[];const refresh=()=>{picked=dialects(Object.values(ver))};refresh();
+// each version has an architecture; the ones without take the next free one
+const KINDS=[22,20,26,24,18,16,14],style=new Map();
+function styleOf(n){if(n===null)return 0;if(!style.has(n)){const t=new Set(style.values());style.set(n,KINDS.includes(n)&&!t.has(n)?n:KINDS.find(k=>!t.has(k)&&!picked.includes(k))??KINDS.find(k=>!t.has(k))??KINDS[n%7])}return style.get(n)}
+for(const n of [...picked].sort((a,b)=>KINDS.includes(b)-KINDS.includes(a)))styleOf(n);
+const spoken=k=>k===null?null:picked.find(n=>ver[k].includes(n))??null;
+const isLock=p=>/(^|\/)(package-lock\.json|npm-shrinkwrap\.json|yarn\.lock|pnpm-lock\.yaml|bun\.lockb?|deno\.lock)$/.test(p);
+const isTest=p=>/__tests__|\.(test|spec)\.|_test\.\w+$|(^|\/)test_\w+\.py$|(^|\/)tests\//.test(p);
+const F=FILES.map(([path,lines,imp],i)=>({i,path,lines,imp,by:[],dir:dirOf(path)}));
+F.forEach(f=>f.imp.forEach(j=>F[j].by.push(f.i)));
+const speaker=f=>f.path in ver?f.path:inherit(f.dir);
+const says=f=>styleOf(spoken(speaker(f)));
+
+const rnd=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
+const ns=(x,y)=>{const a=Math.floor(x),b=Math.floor(y);let u=x-a,v=y-b;u=u*u*(3-2*u);v=v*v*(3-2*v);return (rnd(a,b)*(1-u)+rnd(a+1,b)*u)*(1-v)+(rnd(a,b+1)*(1-u)+rnd(a+1,b+1)*u)*v};
+const size=f=>f.path in SAYS?[3,5]:isLock(f.path)?[0,0]:isTest(f.path)?[1,1]:f.lines>700?[2,3]:f.lines>150?[2,2]:[1,1];
+const area=f=>f.path in SAYS?46:isLock(f.path)?64:isTest(f.path)?4.5:(size(f)[0]+1)*(size(f)[1]+1);
+
+function split(r,items,put){ // splits a rectangle by weight
+  if(items.length===1)return put(items[0],r);
+  const tot=items.reduce((a,b)=>a+b.w,0);let k=1,s=items[0].w;while(k<items.length-1&&s+items[k].w/2<tot/2)s+=items[k++].w;
+  const [x,y,w,h]=r,q=s/tot;
+  if(w>=h*1.05){split([x,y,w*q,h],items.slice(0,k),put);split([x+w*q,y,w*(1-q),h],items.slice(k),put)}
+  else{split([x,y,w,h*q],items.slice(0,k),put);split([x,y+h*q,w,h*(1-q)],items.slice(k),put)}
+}
+const districts=[],blocks=[];
+{const by={};F.forEach(f=>(by[f.dir]??=[]).push(f));
+ const order=['.github/workflows','.','docs','public','scripts','bin','server','src','src/cli','src/types','src/test','src/assets/images','src/lib','src/components','src/components/__tests__'];
+ for(const d of [...order.filter(o=>by[o]),...Object.keys(by).filter(k=>!order.includes(k)).sort()]){const D={name:d,files:by[d],id:districts.length,blocks:[]};districts.push(D);
+  let cur=null;for(const f of [...by[d]].sort((a,b)=>(b.path in SAYS)-(a.path in SAYS)||isLock(b.path)-isLock(a.path)||a.path.localeCompare(b.path))){
+   const own=f.path in SAYS||isLock(f.path);if(own||!cur||cur.own||cur.w>58){cur={id:blocks.length,d:D.id,files:[],w:0,own};blocks.push(cur);D.blocks.push(cur)}
+   cur.files.push(f);cur.w+=area(f)}
+  D.blocks.forEach(b=>b.w=Math.max(b.w,20));D.w=D.blocks.reduce((a,b)=>a+b.w,0)}}
+// the land grows with the repository (W0 is the weight of secscan, the reference plan)
+const S=Math.max(.28,Math.sqrt(districts.reduce((a,D)=>a+D.w,0)/W0)),RW=Math.round(116*S),RH=Math.round(82*S),GW=RW+56,GH=RH+36,IX=RW+41,IY=Math.round(RY+RH*.317);
+const ras=new Int16Array(RW*RH).fill(-1);
+split([0,0,RW,RH],districts,(D,r)=>split(r,D.blocks,(b,[x,y,w,h])=>{for(let j=Math.round(y);j<Math.round(y+h);j++)for(let i=Math.round(x);i<Math.round(x+w);i++)if(i<RW&&j<RH)ras[j*RW+i]=b.id}));
+const cell=new Int16Array(GW*GH).fill(-1), ISLE=blocks.length;
+const hasMe=ME in SAYS;if(hasMe)blocks.push({id:ISLE,d:-1,files:[{i:-1,path:ME,lines:0,imp:[],by:[],dir:'.'}],own:true});
+const at=(x,y)=>x<0||y<0||x>=GW||y>=GH?-1:cell[y*GW+x];
+for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){
+  const a=ns(x/11,y/11)-.5,b=ns(x/11+50,y/11+9)-.5,c=ns(x/4+7,y/4)-.5,e=ns(x/4,y/4+30)-.5;
+  const u=Math.floor(x-RX+a*11+c*2.4),v=Math.floor(y-RY+b*11+e*2.4);
+  if(u>=0&&v>=0&&u<RW&&v<RH)cell[y*GW+x]=ras[v*RW+u];
+  const dx=(x-IX)/9.5,dy=(y-IY)/8;if(hasMe&&dx*dx+dy*dy+c*.7<1)cell[y*GW+x]=ISLE;
+}
+// streets: where the block changes; avenues: where the district changes
+const road=new Uint8Array(GW*GH);
+for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){const b=at(x,y);if(b<0)continue;for(const [i,j] of [[1,0],[0,1],[-1,0],[0,-1]]){const n=at(x+i,y+j);if(n<0||n===b)continue;
+  if(blocks[n].d!==blocks[b].d)road[y*GW+x]=2;else if(i+j>0&&!road[y*GW+x])road[y*GW+x]=1}}
+// houses
+const occ=new Int16Array(GW*GH).fill(-1), homes=[];const used=new Uint8Array(GW*GH);let lost=0;
+const cellsOf=blocks.map(()=>[]);for(let i=0;i<cell.length;i++)if(cell[i]>=0&&!road[i])cellsOf[cell[i]].push(i);
+function put(f,b,w,h,gap){for(const i of cellsOf[b]){const x=i%GW,y=i/GW|0;let ok=1;
+  for(let q=0;q<h&&ok;q++)for(let p=0;p<w&&ok;p++){const k=(y+q)*GW+x+p;if(at(x+p,y+q)!==b||road[k]||used[k]>(gap?0:1))ok=0}
+  if(!ok)continue;const H={f,x,y,w,h,n:homes.length};homes.push(H);
+  for(let q=-1;q<=h;q++)for(let p=-1;p<=w;p++){const k=(y+q)*GW+x+p,inn=q>=0&&p>=0&&q<h&&p<w;if(at(x+p,y+q)<0)continue;used[k]=inn?2:Math.max(used[k],1);if(inn)occ[k]=H.n}
+  return H}}
+// a tower never shrinks: with no full lot, it stands mid-block, over the street
+function force(f,b){const i=cellsOf[b][0];if(i===undefined)return;const H={f,x:Math.min(i%GW,GW-3),y:Math.min(i/GW|0,GH-5),w:3,h:5};homes.push(H);
+  for(let q=0;q<5;q++)for(let p=0;p<3;p++)used[(H.y+q)*GW+H.x+p]=2;return H}
+const mid=(b,w,h)=>{const c=cellsOf[b],mx=c.reduce((a,i)=>a+i%GW,0)/c.length-w/2,my=c.reduce((a,i)=>a+(i/GW|0),0)/c.length-h/2;c.sort((p,q)=>Math.hypot(p%GW-mx,(p/GW|0)-my)-Math.hypot(q%GW-mx,(q/GW|0)-my))};
+for(const b of blocks)for(const f of [...b.files].sort((p,q)=>area(q)-area(p))){
+  if(isLock(f.path)){const H={f,lake:b.id,n:homes.length};homes.push(H);cellsOf[b.id].forEach(i=>occ[i]=H.n);const c=cellsOf[b.id];H.x=Math.round(c.reduce((a,i)=>a+i%GW,0)/c.length);H.y=Math.round(c.reduce((a,i)=>a+(i/GW|0),0)/c.length);H.w=H.h=1;continue}
+  const [w,h]=size(f);if(b.own||S<.6)mid(b.id,w,h); // small towns gather at the centre of the block
+  let ok=put(f,b.id,w,h,1)||put(f,b.id,w,h,0)||(f.path in SAYS&&force(f,b.id))||put(f,b.id,1,1,1)||put(f,b.id,1,1,0);
+  if(!ok&&b.d>=0)for(const o of districts[b.d].blocks)if(!o.own&&(ok=put(f,o.id,1,1,0)))break;
+  if(!ok)lost++}
+homes.sort((a,b)=>a.y+a.h-b.y-b.h);homes.forEach((h,n)=>{h.n=n});occ.fill(-1);
+homes.forEach(h=>{if(h.lake!==undefined)cellsOf[h.lake].forEach(i=>occ[i]=h.n);else for(let q=0;q<h.h;q++)for(let p=0;p<h.w;p++)occ[(h.y+q)*GW+h.x+p]=h.n});
+const homeOf={};homes.forEach(h=>homeOf[h.f.path]=h);
+districts.forEach(D=>{let x=0,y=0,n=0;D.blocks.forEach(b=>cellsOf[b.id].forEach(i=>{x+=i%GW;y+=i/GW|0;n++}));D.x=x/n;D.y=y/n});
+
+const THEMES={
+ Atlas:{sea:'#0f5a66',lake:'#2f8f98',wave:'#5fa9ae',g:{22:'#f6d673',20:'#f3a78c',26:'#c6b6ea',24:'#bfe0c0',18:'#a9d3ee',16:'#e3b98c',14:'#d3cdbf',0:'#e9e2cf'},t:{22:'#e0b545',20:'#dc7f62',26:'#9c86cf',24:'#7fb98b',18:'#6da6cf',16:'#bd8753',14:'#a39b88',0:'#cfc5aa'},road:'#8b5b2c',road2:'#5a3216',wall:'#d8232a',ink:'#122226',lit:'#fbf7ea',shade:'#cfd8cc',roof:{22:'#0f7a70',20:'#8a2440',26:'#4b3a96',24:'#c0392b',18:'#1f4e8c',16:'#6b3f1d',14:'#5b5a55',0:'#8a8371'},tree:'#2f7d3e',tree2:'#1c5230',ui:'#fbf7ea',fg:'#122226',dim:'#6b7a78'},
+ Night:{sea:'#070b1a',lake:'#12264e',wave:'#1e3560',g:{22:'#1c2c50',20:'#451f3a',26:'#30245c',24:'#173f3a',18:'#123a5c',16:'#47311f',14:'#2b2d36',0:'#1a2030'},t:{22:'#2c4274',20:'#65305a',26:'#4a3a86',24:'#2b6a5d',18:'#22608f',16:'#735030',14:'#464a58',0:'#2c3448'},road:'#6f7fae',road2:'#aeb8d8',wall:'#ff4d4d',ink:'#04060f',lit:'#8d9cc8',shade:'#55639a',roof:{22:'#ffd35c',20:'#ff8f6b',26:'#a9f0e4',24:'#ff9ecb',18:'#7cc7ff',16:'#e8a45a',14:'#b9bdc9',0:'#7d88a8'},tree:'#2f8f7a',tree2:'#17564e',ui:'#0c1228',fg:'#e8edff',dim:'#8b98c4'},
+ Stamp:{sea:'#d5ddf4',lake:'#d5ddf4',wave:'#8d9bd2',g:{22:'#ffffff',20:'#ffffff',26:'#ffffff',24:'#ffffff',18:'#ffffff',16:'#ffffff',14:'#ffffff',0:'#ffffff'},t:{22:'#c3cce8',20:'#5a6fc0',26:'#5a6fc0',24:'#7f90d0',18:'#7f90d0',16:'#5a6fc0',14:'#a9b4d6',0:'#dfe5f6'},road:'#8d9bd2',road2:'#1f36a0',wall:'#e0202a',ink:'#142a8c',lit:'#ffffff',shade:'#a9b6e4',roof:{22:'#142a8c',20:'#142a8c',26:'#142a8c',24:'#142a8c',18:'#142a8c',16:'#142a8c',14:'#142a8c',0:'#142a8c'},tree:'#142a8c',tree2:'#142a8c',ui:'#ffffff',fg:'#142a8c',dim:'#6474b4'}};
+
+// one building per style: 22 dome, 20 spire, 26 block, 24 pagoda, 18 steps, 16 battlements, 14 lean-to, 0 no version
+function building(x,X,Y,w,h,v,C){
+  const R=(c,a,b,p,q)=>{x.fillStyle=c;x.fillRect(X+a,Y+b,p,q)},big=w>16;
+  const RH_={20:big?.5:.45,24:.44,18:.38,14:.3}[v]??.34,flat={26:.14,16:.2,0:.12}[v],rh=flat?Math.max(2,Math.round(h*flat)):Math.round(h*RH_),bh=h-rh,c=w/2;
+  R(C.ink,0,rh,w,bh);R(C.lit,1,rh,w-2,bh-1);const s=Math.ceil(w*.34);R(C.shade,w-1-s,rh,s,bh-1);
+  if(v===16){R(C.ink,0,0,w,rh);R(C.roof[v],1,1,w-2,rh-1);const k=big?4:2;for(let a=k;a<w-1;a+=k*2)R(C.g[v],a,0,k,Math.max(1,rh>>1))}
+  else if(v===14)for(let r=0;r<rh;r++){const q=Math.max(2,Math.round((r+1)/rh*w));R(C.ink,w-q,r,q,1);if(q>2)R(C.roof[v],w-q+1,r,q-2,1)}
+  else for(let r=0;r<rh;r++){const t=(r+1)/rh,half=rh/2,q=v===24?Math.max(1,Math.round((r<half?.72*(r+1)/half:.45+.55*(r-half+1)/half)*c)):v===18?Math.max(2,Math.round(Math.ceil(t*3)/3*c)):v===0?Math.round(c):v===20?Math.max(1,Math.round(t*c)):v===26?Math.round(c*(r<rh/2&&big?.55:1)):Math.round(Math.sqrt(1-(1-t)*(1-t))*c);
+    R(C.ink,c-q,r,q*2,1);if(q>1)R(C.roof[v],c-q+1,r,q*2-2,1);if(big&&q>3&&v!==26)R(C.ink,c+Math.round(q*.4),r,1,1)}
+  if(w>8){const st=big?5:4;for(let r=rh+3;r<h-(big?9:4);r+=st)for(let a=3;a<w-3;a+=st)R(C.ink,a,r,big?2:1.0,big?3:2)}
+  if(big){R(C.ink,c-3,h-7,6,7);R(C.roof[v],c-2,h-6,4,6);R(C.ink,0,rh,w,1);
+    if(v===26){R(C.ink,c-1,-6,2,6);R(C.ink,c-4,-4,8,1)}else if(v===22||v===24){R(C.ink,c-1,-4,2,4)}else if(v===16){R(C.ink,c-1,-7,1,8);R(C.wall,c,-7,5,3)}}
+  else R(C.ink,c-1,h-3,2,3);
+}
+function tree(x,X,Y,C,k){const R=(c,a,b,p,q)=>{x.fillStyle=c;x.fillRect(X+a,Y+b,p,q)};
+  if(k){R(C.tree,2,-2,4,7);R(C.tree,1,0,6,4);R(C.tree2,4,-1,2,6)}else{R(C.tree,3,-3,2,2);R(C.tree,2,-1,4,3);R(C.tree,1,2,6,3);R(C.tree2,4,-1,2,6)}R(C.ink,3,5,2,3)}
+function ground(x,X,Y,v,C,n=1){x.fillStyle=C.g[v];x.fillRect(X,Y,8,8);x.fillStyle=C.t[v];
+  if(v===20)for(let i=0;i<8;i+=1){if(i%4===0||1)x.fillRect(X+(7-i),Y+i,1,1)}
+  else if(v===26){x.fillRect(X+1,Y+1,2,2);x.fillRect(X+5,Y+5,2,2)}
+  else if(v===24){x.fillRect(X+1,Y+2,3,1);x.fillRect(X+5,Y+6,3,1)}
+  else if(v===18){x.fillRect(X+2,Y+1,1,3);x.fillRect(X+6,Y+5,1,3)}
+  else if(v===16){x.fillRect(X+3,Y+2,1,3);x.fillRect(X+2,Y+3,3,1)}
+  else if(v===14){if(n>.4){x.fillRect(X+2,Y+2,1,1);x.fillRect(X+3,Y+3,1,1);x.fillRect(X+3,Y+1,1,1);x.fillRect(X+6,Y+6,1,1)}}
+  else if(n>.72){x.fillRect(X+2,Y+5,1,2);x.fillRect(X+4,Y+4,1,3)}}
+function street(x,X,Y,k,C){x.fillStyle=k===2?C.road2:C.road;
+  if(k===2)for(let j=0;j<8;j+=2)for(let i=0;i<4;i++)x.fillRect(X+i*2+(j/2%2),Y+j,1,1.0*(1)),x.fillRect(X+i*2+(j/2%2),Y+j+1,1,1);
+  else for(let j=1;j<8;j+=4)for(let i=0;i<2;i++)x.fillRect(X+1+i*4+(j>4?2:0),Y+j,2,1)}
+function sea(x,X,Y,n,C,fr,lake){x.fillStyle=lake?C.lake:C.sea;x.fillRect(X,Y,8,8);if(n>.86){x.fillStyle=C.wave;const o=fr?1:0;x.fillRect(X+o,Y+4,2,1);x.fillRect(X+2+o,Y+3,2,1);x.fillRect(X+4+o,Y+4,2,1)}}
+
+const wet=(x,y)=>{const o=x<GW&&y<GH?occ[y*GW+x]:-1;return o>=0&&homes[o].lake!==undefined};
+function render(cv,C,L,fr=0){cv.width=GW*T;cv.height=GH*T;const x=cv.getContext('2d'),bv=blocks.map(b=>says(b.files[0]));
+  for(let y=0;y<GH;y++)for(let i=0;i<GW;i++){const b=at(i,y),X=i*T,Y=y*T,n=rnd(i,y);
+    if(b<0){sea(x,X,Y,n,C,fr);continue}
+    ground(x,X,Y,bv[b],C,n);const o=occ[y*GW+i];
+    if(o>=0&&homes[o].lake!==undefined){sea(x,X,Y,n+.12,C,fr,1)}
+    else if(L.roads&&road[y*GW+i])street(x,X,Y,road[y*GW+i],C)}
+  for(let y=0;y<GH;y++)for(let i=0;i<GW;i++){const b=at(i,y),X=i*T,Y=y*T;
+    for(const [p,q] of [[1,0],[0,1]]){const n=at(i+p,y+q);if(b===n&&wet(i,y)===wet(i+p,y+q))continue;
+      if(b<0||n<0||wet(i,y)!==wet(i+p,y+q)){x.fillStyle=C.ink;p?x.fillRect(X+7,Y,2,8):x.fillRect(X,Y+7,8,2)}
+      else if(L.borders&&bv[b]!==bv[n]){x.fillStyle=C.wall;if(p){x.fillRect(X+6,Y-1,3,10);x.fillRect(X+9,Y+1,1,3)}else{x.fillRect(X-1,Y+6,10,3);x.fillRect(X+1,Y+5,3,1)}}}}
+  // ferry route to the island
+  x.fillStyle=C.lit;if(hasMe)for(let i=RW+12;i<RW+33;i++){const X=i*T,Y=Math.round(IY+Math.sin((i-RW-12)/21*Math.PI)*4)*T;if(at(i,Y/T)<0)x.fillRect(X+(fr?2:0),Y+3,4,2)}
+  for(const h of homes){if(h.lake!==undefined)continue;const X=h.x*T,Y=h.y*T,f=h.f;
+    if(isTest(f.path)){if(L.tests)tree(x,X,Y,C,f.i%2)}
+    else if(f.path in SAYS)building(x,X,Y,24,40,says(f),C);
+    else if(L.houses)building(x,X+(h.w>1?1:0),Y,h.w*T-(h.w>1?2:0),h.h*T,says(f),C)}
+}
+const teach=(k,set)=>{ver[k]=set;refresh()};
+return {NAME,SHA,SAYS,T,GW,GH,ME,F,ver,homes,homeOf,districts,blocks,cell,road,occ,lost,THEMES,isLock,isTest,speaker,spoken,says,styleOf,teach,picked:()=>picked,building,tree,ground,street,sea,render};
+}
+
+// The map page: moves, clicks and shows cards. The plan comes from map.mjs.
+
+const DATA=JSON.parse(document.getElementById('city').textContent),M=makeCity(DATA);
+const $=s=>document.querySelector(s),{T,GW,GH,ME,homes,homeOf,F,SAYS,ver,says,THEMES}=M;
+const view=$('#view'),cx=view.getContext('2d'),W=[document.createElement('canvas'),document.createElement('canvas')];
+const L={roads:true,houses:true,tests:true,borders:true,names:true};
+let theme='Atlas',C=THEMES.Atlas,z=innerWidth<760?1:2,px=0,py=0,sel=null,fr=0;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),nf=n=>n.toLocaleString('en-US');
+const row=(a,b)=>`<div class="r"><span>${a}</span><i></i><b>${esc(b)}</b></div>`;
+const first=Object.fromEntries(Object.entries(ver)),START=[...M.picked()];
+const short=k=>{const s=label(ver[k]);return s.replace(' or later','+')};
+if(DATA.TOTAL>F.length){$('#note').hidden=false;$('#note').textContent=`Showing the largest ${nf(F.length)} of ${nf(DATA.TOTAL)} files.`}
+const base=p=>p.split('/').pop();
+function bake(){M.render(W[0],C,L,0);M.render(W[1],C,L,1);
+  const m=$('#mini');m.width=GW;m.height=GH;mini();
+  const st=document.documentElement.style;for(const k of ['ui','fg','dim','wall','sea'])st.setProperty('--'+k,C[k]);
+  const by={},repo=Object.keys(ver).filter(k=>k!==ME);for(const k in ver)(by[M.spoken(k)]??=[]).push(k);
+  const n=M.picked().length,own=new Set(repo.map(M.spoken)).size;
+  $('#sum').textContent=!repo.length?`${M.NAME} does not say which Node to use.`:n===1?`${M.NAME} speaks one language.`:own===1?`${M.NAME} speaks one language, but this machine uses another.`:`${M.NAME} speaks ${n} dialects of Node.`;
+  $('#tally').innerHTML=Object.keys(by).sort((p,q)=>p-q).map(v=>row(`Node ${v}`,`${by[v].length} ${by[v].length>1?'places':'place'}`)).join('')+row('Files',nf(DATA.TOTAL));
+  const u=$('#uni');u.hidden=!repo.length||START.length<2;u.textContent=n===1?'Back to today':'Speak one language';
+  $('#layers').innerHTML=Object.keys(L).map(k=>`<button data-k="${k}" role="checkbox" aria-checked="${L[k]}">[${L[k]?'x':' '}] ${k}</button>`).join('');
+  $('#themes').innerHTML=Object.keys(THEMES).map(k=>`<button data-k="${k}" aria-pressed="${k===theme}">[ ${k} ]</button>`).join('');
+  draw()}
+function mini(){const m=$('#mini'),x=m.getContext('2d');x.imageSmoothingEnabled=false;x.fillStyle=C.sea;x.fillRect(0,0,GW,GH);
+  const bv=M.blocks.map(b=>says(b.files[0]));for(let i=0;i<M.cell.length;i++){const b=M.cell[i];if(b<0)continue;x.fillStyle=M.road[i]===2?C.road2:theme==='Stamp'?C.t[bv[b]]:C.g[bv[b]];x.fillRect(i%GW,i/GW|0,1,1)}
+  for(const h of homes)if(h.f.path in SAYS){x.fillStyle=C.wall;x.fillRect(h.x,h.y+1,3,3)}
+  x.strokeStyle=C.fg;x.lineWidth=2;const [w,h]=dim();x.strokeRect(px/T,py/T,w/z/T,h/z/T)}
+const dim=()=>[view.clientWidth,view.clientHeight];
+const clamp=()=>{const [w,h]=dim(),sl=innerWidth>760?360/z:0,a=GW*T-w/z,b=GH*T-h/z;px=Math.round(a<-sl?(a-sl)/2:Math.max(-sl,Math.min(a,px)));py=Math.round(b<0?b/2:Math.max(0,Math.min(b,py)))};
+function plate(s,X,Y,bg,fg,font,h){cx.font=`${h}px ${font}`;const w=Math.ceil(cx.measureText(s).width);X=Math.round(X-w/2);Y=Math.round(Y);cx.fillStyle=bg;cx.fillRect(X-6,Y-3,w+12,h+6);cx.fillStyle=fg;cx.fillText(s,X,Y+h*.8)}
+const clip=s=>s.length>20?s.slice(0,18)+'..':s;
+// MARQUEE has only unaccented capitals; repeated names carry their parent folder
+const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/^_+|_+$/g,'').replace(/[^ -_]/g,'?');
+{const c={};M.districts.forEach(D=>{const b=base(D.name);c[b]=(c[b]||0)+1});M.districts.forEach(D=>D.tag=clip(D.name==='.'?'ROOT':plain(c[base(D.name)]>1?D.name.split('/').slice(-2).join('/'):base(D.name))))}
+const byName=[...M.districts].sort((p,q)=>q.files.length-p.files.length);
+function draw(){const [w,h]=dim(),d=devicePixelRatio||1;if(view.width!==Math.round(w*d)||view.height!==Math.round(h*d)){view.width=Math.round(w*d);view.height=Math.round(h*d)}
+  clamp();cx.setTransform(d,0,0,d,0,0);cx.imageSmoothingEnabled=false;cx.fillStyle=C.sea;cx.fillRect(0,0,w,h);cx.drawImage(W[fr],-px*z,-py*z,GW*T*z,GH*T*z);
+  const S=(x,y)=>[(x*T-px)*z,(y*T-py)*z];
+  if(sel){const c=q=>S(q.x+q.w/2,q.y+q.h/2),[ax,ay]=c(sel);for(const [set,col] of [[sel.f.imp,C.wall],[sel.f.by,C.fg]])for(const j of set){const q=homeOf[F[j].path];if(!q)continue;const [bx,by]=c(q),n=Math.hypot(bx-ax,by-ay)/(5*z);cx.fillStyle=col;for(let i=0;i<n;i++)cx.fillRect(Math.round((ax+(bx-ax)*i/n)/z)*z,Math.round((ay+(by-ay)*i/n)/z)*z,2*z,2*z)}
+    const [X,Y]=S(sel.x,sel.y);cx.strokeStyle=C.wall;cx.lineWidth=2*z;if(sel.lake===undefined)cx.strokeRect(X-2*z,Y-2*z,sel.w*T*z+4*z,sel.h*T*z+4*z)}
+  if(L.names){const boxes=[];for(const D of byName){const [X,Y]=S(D.x,D.y-(GW<130?5:0)),bw=D.tag.length*(z>1?16:8)+12,bh=z>1?38:22;if(boxes.some(([p,q,r,t])=>Math.abs(p-X)<(r+bw)/2&&Math.abs(q-Y)<(t+bh)/2))continue;boxes.push([X,Y,bw,bh]);if(D.files.length>1||z>1&&!(D.files[0].path in SAYS))plate(D.tag,X,Y-16,C.fg,C.ui,'MARQUEE',z>1?32:16)}
+    for(const q of homes){if(q.f.path in SAYS){const [X,Y]=S(q.x+1.5,q.y);plate(short(q.f.path),X,Y-(z>1?38:26)-(z*5),C.wall,'#fff','MARQUEE',z>1?32:16);if(z>1){const t=clip(base(q.f.path)),[,Y2]=S(0,q.y+5),under=homes.some(o=>o.f.path in SAYS&&o!==q&&Math.abs(o.x-q.x)<4&&o.y>q.y&&o.y-q.y<10);under?plate(t,X+12*z+t.length*4+10,Y2-24,C.ui,C.fg,'PRECINCT',16):plate(t,X,Y2+5,C.ui,C.fg,'PRECINCT',16)}}
+      else if(q.lake!==undefined&&z>1){const [X,Y]=S(q.x,q.y);plate(clip(base(q.f.path)),X,Y-8,C.ui,C.fg,'PRECINCT',16)}}}
+  mini()}
+function open(q){sel=q;const w=$('#win');if(!q){w.hidden=true;draw();return}
+  const f=q.f,own=f.path in SAYS,who=M.speaker(f),lock=M.isLock(f.path),test=M.isTest(f.path),v=says(f),all=own?SAYS[f.path]:[],now=who===null?'':'NODE '+label(ver[who]).toUpperCase();
+  $('#wb').innerHTML=`<canvas width="24" height="40"></canvas><h2>${own?now:lock?'LOCKFILE':test?'TEST':now||'NO VERSION'}</h2><p style="overflow-wrap:anywhere">${esc(f.path)}${own&&all[0].line?':'+all[0].line:''}</p>`+
+   (own?`<p class="q">${esc(ver[f.path]===first[f.path]?all[0].text:'Changed here on the map. The file says '+label(first[f.path])+'.')}</p>`:'')+`<div style="clear:both"></div>`+
+   all.slice(1,5).map(s=>row('Also says '+label(s.set),'line '+s.line)).join('')+
+   (f.i>=0?row('Lines',f.lines?nf(f.lines):'binary')+row('Imports',f.imp.length)+row('Imported by',f.by.length):'')+(own?'':row('Inherits from',who??'no one'))+
+   `<div class="row">${own&&START.length>1?START.map(n=>`<button data-v="${n}" aria-pressed="${n===M.spoken(f.path)}">[ speak ${n} ]</button>`).join(''):''}<button data-x>[ close ]</button></div>`;
+  const x=$('#wb canvas').getContext('2d'),tall=v===20||v===18;if(test&&!own){x.setTransform(3,0,0,3,0,12);M.tree(x,0,0,C,f.i%2)}else if(lock)for(let i=0;i<15;i++)M.sea(x,i%3*8,(i/3|0)*8,i%2,C,0,1);else M.building(x,0,tall?0:8,24,tall?40:32,v,C);
+  w.hidden=false;draw()}
+$('#wb').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('x' in b.dataset)return open(null);M.teach(sel.f.path,first[sel.f.path].includes(+b.dataset.v)?first[sel.f.path]:[+b.dataset.v]);bake();open(sel)};
+$('#uni').onclick=()=>{const one=M.picked().length===1,n={};for(const k in first)if(k!==ME)for(const v of START)if(first[k].includes(v))n[v]=(n[v]||0)+1;
+  const top=START.reduce((p,q)=>(n[q]||0)>(n[p]||0)?q:p);for(const k in ver)M.teach(k,one||first[k].includes(top)?first[k]:[top]);bake();if(sel)open(sel)};
+$('#layers').onclick=e=>{const k=e.target.dataset.k;if(k){L[k]=!L[k];bake();$(`#layers [data-k=${k}]`).focus()}};
+$('#themes').onclick=e=>{const k=e.target.dataset.k;if(k){theme=k;C=THEMES[k];bake();if(sel)open(sel);$(`#themes [data-k=${k}]`).focus()}};
+function zoom(n,mx,my){const [w,h]=dim();mx??=w/2;my??=h/2;n=Math.max(1,Math.min(5,n));const wx=px+mx/z,wy=py+my/z;z=n;px=wx-mx/z;py=wy-my/z;draw()}
+$('#in').onclick=()=>zoom(z+1);$('#out').onclick=()=>zoom(z-1);
+let dr=null;view.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY,px,py,m:0};view.setPointerCapture(e.pointerId)};
+view.onpointermove=e=>{if(!dr)return;const a=e.clientX-dr.x,b=e.clientY-dr.y;if(Math.abs(a)+Math.abs(b)>5)dr.m=1;if(dr.m){px=dr.px-a/z;py=dr.py-b/z;draw()}};
+view.onpointerup=e=>{if(dr&&!dr.m){const r=view.getBoundingClientRect(),i=Math.floor((px+(e.clientX-r.left)/z)/T),j=Math.floor((py+(e.clientY-r.top)/z)/T),o=i>=0&&j>=0&&i<GW&&j<GH?M.occ[j*GW+i]:-1;open(o>=0?homes[o]:null)}dr=null};
+view.onpointercancel=()=>dr=null;
+view.ondblclick=e=>{const r=view.getBoundingClientRect();zoom(z+1,e.clientX-r.left,e.clientY-r.top)};
+view.onkeydown=e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(k){px+=k[0]*64/z;py+=k[1]*64/z;draw()}else if(e.key==='+'||e.key==='=')zoom(z+1);else if(e.key==='-')zoom(z-1);else return;e.preventDefault()};
+addEventListener('keydown',e=>{if(e.key==='Escape')open(null)});
+$('#mini').onclick=e=>{const r=e.target.getBoundingClientRect(),[w,h]=dim();px=(e.clientX-r.left)/r.width*GW*T-w/z/2;py=(e.clientY-r.top)/r.height*GH*T-h/z/2;draw()};
+await Promise.all([document.fonts.load('16px PRECINCT'),document.fonts.load('32px MARQUEE')]);
+{// open where there is disagreement; without any, at a declaration
+ const own=homes.filter(h=>h.f.path in SAYS&&h.f.path!==ME),c={};own.forEach(h=>{const v=M.spoken(h.f.path);c[v]=(c[v]||0)+1});
+ const h=own.sort((p,q)=>c[M.spoken(p.f.path)]-c[M.spoken(q.f.path)])[0]??homes[0],[w,ht]=dim();if(h){px=(h.x+2)*T-(innerWidth>760?w*.62:w/2)/z;py=(h.y+6)*T-ht/z/2}}
+bake();
+const ro=new ResizeObserver(draw);ro.observe(view);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!document.hidden&&!dr){fr^=1;draw()}},800);
+
+
+const LEGEND=[
+ ['Domed tower','Declares Node 22.',x=>M.building(x,6,8,24,28,22,C),22],['Spired tower','Declares Node 20.',x=>M.building(x,6,1,24,35,20,C),20],['Block tower','Declares Node 26.',x=>M.building(x,6,9,24,27,26,C),26],
+ ['House','One file. More lines, more floors.',x=>{M.building(x,2,24,8,8,22,C);M.building(x,14,8,14,24,22,C)},22],['Tree','A test file.',x=>{M.tree(x,4,6,C,0);M.tree(x,20,8,C,1);M.tree(x,10,24,C,1);M.tree(x,25,25,C,0)},22],
+ ['Lake','A lockfile.',x=>{for(let i=0;i<9;i++)M.sea(x,6+i%3*8,6+(i/3|0)*8,i%2,C,0,1)},22],['Red wall','Two versions meet.',x=>{for(let j=0;j<5;j++)for(let i=0;i<3;i++)M.ground(x,20+i*8,j*8,20,C);x.fillStyle=C.wall;x.fillRect(18,0,3,36);for(let j=1;j<36;j+=8)x.fillRect(21,j,1,3)},22],
+ ['Streets','Avenues separate folders; streets separate blocks.',x=>{for(let i=0;i<5;i++){M.street(x,i*8,6,2,C);M.street(x,i*8,22,1,C)}},22]];
+$('#sheet').innerHTML=LEGEND.map(s=>`<figure><canvas width="36" height="36" aria-hidden="true"></canvas><h3>${s[0]}</h3><p>${s[1]}</p></figure>`).join('');
+const legend=()=>document.querySelectorAll('#sheet canvas').forEach((c,n)=>{const x=c.getContext('2d');for(let j=0;j<5;j++)for(let i=0;i<5;i++)M.ground(x,i*8,j*8,LEGEND[n][3],C,(i*7+j*5)%9/9);LEGEND[n][2](x)});
+legend();$('#themes').addEventListener('click',legend);
+</script>
+</body>
+</html>

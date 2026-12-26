@@ -2,6 +2,8 @@
 
 Shows where a repository disagrees with itself about the Node version.
 
+**[See the map live](https://saulofilho.github.io/DIALECT/)**
+
 ```bash
 node bin/dialect.mjs ../secscan
 ```
@@ -55,7 +57,7 @@ Writes `dialect-secscan.html`, a single file that opens with no server and no in
 
 Files that declare no version inherit the one from the nearest package, walking up the folders. The map contains the names of your files: keep that in mind before sharing the map of a private repository.
 
-`moodboard/` holds the visual studies, made with data from secscan.
+The project page, `index.html`, comes from `node tools/site.mjs <repository>`. `moodboard/` holds the visual studies, made with data from secscan.
 
 ## Limits
 
