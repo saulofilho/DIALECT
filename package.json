@@ -2,7 +2,7 @@
   "name": "dialect",
   "version": "0.1.0",
   "private": true,
-  "description": "Encontra onde um repositório se contradiz sobre a versão do Node.",
+  "description": "Finds where a repository disagrees with itself about the Node version.",
   "type": "module",
   "bin": { "dialect": "bin/dialect.mjs" },
   "exports": "./src/detect.mjs",

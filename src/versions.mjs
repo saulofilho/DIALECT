@@ -1,5 +1,5 @@
-// Uma declaração vira o conjunto de versões principais (majors) que ela aceita.
-// "22" aceita só 22; ">=20" aceita de 20 em diante; "18 || 20" aceita as duas.
+// A declaration becomes the set of major versions it accepts.
+// "22" accepts only 22; ">=20" accepts 20 and up; "18 || 20" accepts both.
 export const MAX = 60;
 const ALL = Array.from({ length: MAX + 1 }, (_, i) => i);
 const LTS = { argon: 4, boron: 6, carbon: 8, dubnium: 10, erbium: 12, fermium: 14, gallium: 16, hydrogen: 18, iron: 20, jod: 22, krypton: 24 };
@@ -14,18 +14,18 @@ const num = (s) => {
 function comparator(op, v) {
   const { major: M, minor, patch } = v;
   if (M === null) return () => true;
-  // "<22" e "<22.0.0" excluem o 22 inteiro; "<22.5" ainda aceita parte dele
+  // "<22" and "<22.0.0" exclude all of 22; "<22.5" still accepts part of it
   const zero = !minor && !patch;
   switch (op) {
     case ">=": return (m) => m >= M;
     case ">": return (m) => (minor === null ? m > M : m >= M);
     case "<": return (m) => (zero ? m < M : m <= M);
     case "<=": return (m) => m <= M;
-    default: return (m) => m === M; // ^, ~, = e versão solta
+    default: return (m) => m === M; // ^, ~, = and a bare version
   }
 }
 
-/** Devolve os majors aceitos, "float" se a versão muda com o tempo, ou null se não for versão. */
+/** Returns the accepted majors, "float" if the version moves over time, or null if it is not a version. */
 export function parse(raw) {
   const s = String(raw).trim().replace(/^["']|["']$/g, "").toLowerCase();
   if (!s) return null;
@@ -52,16 +52,16 @@ export function parse(raw) {
   return set.length ? set : null;
 }
 
-/** Texto curto para um conjunto: "22", "18, 20", "20 ou mais". */
+/** Short text for a set: "22", "18, 20", "20 or later". */
 export function label(set) {
   if (set.length === 1) return String(set[0]);
   const run = set.every((n, i) => !i || n === set[i - 1] + 1);
-  if (run && set.at(-1) === MAX) return `${set[0]} ou mais`;
-  if (run && set[0] === 0) return `até ${set.at(-1)}`;
-  return run && set.length > 2 ? `${set[0]} a ${set.at(-1)}` : set.join(", ");
+  if (run && set.at(-1) === MAX) return `${set[0]} or later`;
+  if (run && set[0] === 0) return `up to ${set.at(-1)}`;
+  return run && set.length > 2 ? `${set[0]} to ${set.at(-1)}` : set.join(", ");
 }
 
-/** Menor lista de versões que atende a todos. Uma só versão significa acordo. */
+/** Smallest list of versions that satisfies everyone. A single version means agreement. */
 export function dialects(sets) {
   const picked = [...new Set(sets.filter((s) => s.length === 1).map((s) => s[0]))];
   let left = sets.filter((s) => !s.some((n) => picked.includes(n)));

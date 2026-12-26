@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -39,35 +39,35 @@ section+section{border-top:2px solid var(--fg)}
 </head>
 <body>
 <main id="app">
-  <canvas id="view" tabindex="0" role="application" aria-label="Mapa do repositório. Arraste ou use as setas para andar, mais e menos para o zoom, clique para abrir um arquivo."></canvas>
+  <canvas id="view" tabindex="0" role="application" aria-label="Map of the repository. Drag or use the arrow keys to move, plus and minus to zoom, click to open a file."></canvas>
   <div class="w" id="side"><div class="b">
     <h1>DIALECT</h1><p id="sum" aria-live="polite"></p>
     <canvas id="mini" aria-hidden="true"></canvas>
     <div id="tally"></div>
-    <button id="uni">Falar a mesma língua</button>
-    <div class="row" id="layers" role="group" aria-label="Camadas"></div>
-    <div class="row" id="themes" role="group" aria-label="Tema"></div>
+    <button id="uni">Speak one language</button>
+    <div class="row" id="layers" role="group" aria-label="Layers"></div>
+    <div class="row" id="themes" role="group" aria-label="Theme"></div>
   </div></div>
-  <div class="w" id="zoom"><div class="b"><button id="out" aria-label="Afastar">[ - ]</button><button id="in" aria-label="Aproximar">[ + ]</button></div></div>
+  <div class="w" id="zoom"><div class="b"><button id="out" aria-label="Zoom out">[ - ]</button><button id="in" aria-label="Zoom in">[ + ]</button></div></div>
   <div class="w" id="win" hidden><div class="b" id="wb" aria-live="polite"></div></div>
 </main>
 
-<section><div class="notes"><h2>COMO LER A CIDADE</h2>
-  <p>Cada desenho responde por alguma coisa do repositório. Nada é enfeite, fora o capim e as ondas.</p>
+<section><div class="notes"><h2>HOW TO READ THE CITY</h2>
+  <p>Every drawing stands for something in the repository. Nothing is decoration, apart from the grass and the waves.</p>
   <div class="sheet" id="sheet"></div></div></section>
 <section><div class="notes cols">
-  <div><h2>DA REFERÊNCIA</h2><ul><li>Mapa em tela cheia, para andar e aproximar.</li><li>Tudo encaixa numa grade de tiles com textura fina.</li><li>Marcos grandes que abrem uma ficha.</li><li>Camadas, minimapa e temas.</li></ul></div>
-  <div><h2>SÓ DO DIALECT</h2><ul><li>A planta sai do git: bairro é pasta, casa é arquivo.</li><li>O chão mostra qual versão manda ali, e o muro vermelho mostra o desacordo.</li><li>Cada versão constrói de um jeito: cúpula, agulha ou bloco.</li><li>Mudar uma versão refaz a cidade na hora. Experimente no package.json.</li></ul></div>
+  <div><h2>FROM THE REFERENCE</h2><ul><li>A full-screen map to walk and zoom.</li><li>Everything fits a grid of finely textured tiles.</li><li>Large landmarks that open a card.</li><li>Layers, minimap and themes.</li></ul></div>
+  <div><h2>ONLY IN DIALECT</h2><ul><li>The plan comes from git: a district is a folder, a house is a file.</li><li>The ground shows which version rules there, and the red wall shows the disagreement.</li><li>Each version builds its own way: dome, spire or block.</li><li>Changing a version rebuilds the city at once. Try it on package.json.</li></ul></div>
 </div></section>
-<section><div class="notes"><p>Referência de formato: <a href="https://lab.mektxt.com/cardosgraphy/">CarDOSgraphy</a>. Nenhum tile, fonte ou código veio de lá. Letras PRECINCT e MARQUEE, SIL OFL 1.1. A cidade é o secscan no commit <span id="sha"></span>; quem não declara versão herda a do package.json. <a href="v1/">Ver o primeiro mood board</a>.</p></div></section>
+<section><div class="notes"><p>Format reference: <a href="https://lab.mektxt.com/cardosgraphy/">CarDOSgraphy</a>. No tile, font or code came from there. PRECINCT and MARQUEE fonts, SIL OFL 1.1. The city is secscan at commit <span id="sha"></span>; files that declare no version inherit the one in package.json. <a href="v1/">See the first mood board</a>.</p></div></section>
 
 <script type="module">
 import * as M from './map.js';
 const $=s=>document.querySelector(s),{T,GW,GH,homes,homeOf,F,SAYS,ver,says,THEMES}=M;
 const view=$('#view'),cx=view.getContext('2d'),W=[document.createElement('canvas'),document.createElement('canvas')];
-const L={ruas:true,casas:true,testes:true,fronteiras:true,nomes:true};
+const L={roads:true,houses:true,tests:true,borders:true,names:true};
 let theme='Atlas',C=THEMES.Atlas,z=innerWidth<760?1:2,px=0,py=0,sel=null,fr=0;
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),nf=n=>n.toLocaleString('pt-BR');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),nf=n=>n.toLocaleString('en-US');
 const row=(a,b)=>`<div class="r"><span>${a}</span><i></i><b>${esc(b)}</b></div>`;
 $('#sha').textContent=M.SHA;
 const base=p=>p.split('/').pop();
@@ -75,14 +75,14 @@ function bake(){M.render(W[0],C,L,0);M.render(W[1],C,L,1);
   const m=$('#mini');m.width=GW;m.height=GH;mini();
   const st=document.documentElement.style;for(const k of ['ui','fg','dim','wall','sea'])st.setProperty('--'+k,C[k]);
   const by={};for(const k in ver)(by[ver[k]]??=[]).push(k);const n=Object.keys(by).length,ar={};F.forEach(f=>ar[says(f)]=(ar[says(f)]||0)+1);
-  $('#sum').textContent=n===1?`${M.NAME} fala uma língua só.`:`${M.NAME} fala ${n} dialetos de Node.`;
-  $('#tally').innerHTML=Object.keys(by).sort().map(v=>row(`Node ${v}`,`${by[v].length} ${by[v].length>1?'declaram':'declara'}`)).join('')+row('Arquivos',nf(F.length));
-  $('#uni').textContent=n===1?'Voltar ao que é hoje':'Falar a mesma língua';
+  $('#sum').textContent=n===1?`${M.NAME} speaks one language.`:`${M.NAME} speaks ${n} dialects of Node.`;
+  $('#tally').innerHTML=Object.keys(by).sort().map(v=>row(`Node ${v}`,`${by[v].length} ${by[v].length>1?'places':'place'}`)).join('')+row('Files',nf(F.length));
+  $('#uni').textContent=n===1?'Back to today':'Speak one language';
   $('#layers').innerHTML=Object.keys(L).map(k=>`<button data-k="${k}" role="checkbox" aria-checked="${L[k]}">[${L[k]?'x':' '}] ${k}</button>`).join('');
   $('#themes').innerHTML=Object.keys(THEMES).map(k=>`<button data-k="${k}" aria-pressed="${k===theme}">[ ${k} ]</button>`).join('');
   sheet();draw()}
 function mini(){const m=$('#mini'),x=m.getContext('2d');x.imageSmoothingEnabled=false;x.fillStyle=C.sea;x.fillRect(0,0,GW,GH);
-  const bv=M.blocks.map(b=>says(b.files[0]));for(let i=0;i<M.cell.length;i++){const b=M.cell[i];if(b<0)continue;x.fillStyle=M.road[i]===2?C.road2:theme==='Carimbo'?C.t[bv[b]]:C.g[bv[b]];x.fillRect(i%GW,i/GW|0,1,1)}
+  const bv=M.blocks.map(b=>says(b.files[0]));for(let i=0;i<M.cell.length;i++){const b=M.cell[i];if(b<0)continue;x.fillStyle=M.road[i]===2?C.road2:theme==='Stamp'?C.t[bv[b]]:C.g[bv[b]];x.fillRect(i%GW,i/GW|0,1,1)}
   for(const h of homes)if(h.f.path in SAYS){x.fillStyle=C.wall;x.fillRect(h.x,h.y+1,3,3)}
   x.strokeStyle=C.fg;x.lineWidth=2;const [w,h]=dim();x.strokeRect(px/T,py/T,w/z/T,h/z/T)}
 const dim=()=>[view.clientWidth,view.clientHeight];
@@ -93,15 +93,15 @@ function draw(){const [w,h]=dim(),d=devicePixelRatio||1;if(view.width!==Math.rou
   const S=(x,y)=>[(x*T-px)*z,(y*T-py)*z];
   if(sel){const c=q=>S(q.x+q.w/2,q.y+q.h/2),[ax,ay]=c(sel);for(const [set,col] of [[sel.f.imp,C.wall],[sel.f.by,C.fg]])for(const j of set){const q=homeOf[F[j].path];if(!q)continue;const [bx,by]=c(q),n=Math.hypot(bx-ax,by-ay)/(5*z);cx.fillStyle=col;for(let i=0;i<n;i++)cx.fillRect(Math.round((ax+(bx-ax)*i/n)/z)*z,Math.round((ay+(by-ay)*i/n)/z)*z,2*z,2*z)}
     const [X,Y]=S(sel.x,sel.y);cx.strokeStyle=C.wall;cx.lineWidth=2*z;if(sel.lake===undefined)cx.strokeRect(X-2*z,Y-2*z,sel.w*T*z+4*z,sel.h*T*z+4*z)}
-  if(L.nomes){for(const D of M.districts){const [X,Y]=S(D.x,D.y);if(D.files.length>1||z>1&&!(D.files[0].path in SAYS))plate((D.name==='.'?'RAIZ':base(D.name).replace(/_/g,'')).toUpperCase(),X,Y-16,C.fg,C.ui,'MARQUEE',z>1?32:16)}
+  if(L.names){for(const D of M.districts){const [X,Y]=S(D.x,D.y);if(D.files.length>1||z>1&&!(D.files[0].path in SAYS))plate((D.name==='.'?'ROOT':base(D.name).replace(/_/g,'')).toUpperCase(),X,Y-16,C.fg,C.ui,'MARQUEE',z>1?32:16)}
     for(const q of homes){if(q.f.path in SAYS){const [X,Y]=S(q.x+1.5,q.y);plate(String(says(q.f)),X,Y-(z>1?38:26)-(z*5),C.wall,'#fff','MARQUEE',z>1?32:16);if(z>1){const [,Y2]=S(0,q.y+5);plate(base(q.f.path).replace('_E_TESTES_SECSCAN',''),X,Y2+5,C.ui,C.fg,'PRECINCT',16)}}
       else if(q.lake!==undefined&&z>1){const [X,Y]=S(q.x,q.y);plate(q.f.path,X,Y-8,C.ui,C.fg,'PRECINCT',16)}}}
   mini()}
 function open(q){sel=q;const w=$('#win');if(!q){w.hidden=true;draw();return}const f=q.f,v=says(f),own=f.path in SAYS;
-  $('#wb').innerHTML=`<canvas width="24" height="40"></canvas><h2>${own?'NODE '+v:M.isLock(f.path)?'LOCKFILE':M.isTest(f.path)?'TESTE':'NODE '+v}</h2><p style="overflow-wrap:anywhere">${esc(f.path)}${own&&SAYS[f.path][1]?':'+SAYS[f.path][1]:''}</p>`+
-   (own?`<p class="q">${esc(ver[f.path]===SAYS[f.path][0]?SAYS[f.path][2]:'Mudado aqui no mapa. O arquivo diz '+SAYS[f.path][0]+'.')}</p>`:'')+`<div style="clear:both"></div>`+
-   (f.i>=0?row('Linhas',f.lines?nf(f.lines):'binário')+row('Importa',f.imp.length)+row('Importado por',f.by.length):'')+(own?'':row('Herda de','package.json'))+
-   `<div class="row">${own?[20,22,26].map(n=>`<button data-v="${n}" aria-pressed="${n===v}">[ falar ${n} ]</button>`).join(''):''}<button data-x>[ fechar ]</button></div>`;
+  $('#wb').innerHTML=`<canvas width="24" height="40"></canvas><h2>${own?'NODE '+v:M.isLock(f.path)?'LOCKFILE':M.isTest(f.path)?'TEST':'NODE '+v}</h2><p style="overflow-wrap:anywhere">${esc(f.path)}${own&&SAYS[f.path][1]?':'+SAYS[f.path][1]:''}</p>`+
+   (own?`<p class="q">${esc(ver[f.path]===SAYS[f.path][0]?SAYS[f.path][2]:'Changed here on the map. The file says '+SAYS[f.path][0]+'.')}</p>`:'')+`<div style="clear:both"></div>`+
+   (f.i>=0?row('Lines',f.lines?nf(f.lines):'binary')+row('Imports',f.imp.length)+row('Imported by',f.by.length):'')+(own?'':row('Inherits from','package.json'))+
+   `<div class="row">${own?[20,22,26].map(n=>`<button data-v="${n}" aria-pressed="${n===v}">[ speak ${n} ]</button>`).join(''):''}<button data-x>[ close ]</button></div>`;
   const x=$('#wb canvas').getContext('2d');if(M.isTest(f.path)){x.setTransform(3,0,0,3,0,12);M.tree(x,0,0,C,f.i%2)}else if(M.isLock(f.path))for(let i=0;i<15;i++)M.sea(x,i%3*8,(i/3|0)*8,i%2,C,0,1);else M.building(x,0,own&&v!==20?6:0,24,own&&v!==20?34:40,v,C);
   w.hidden=false;draw()}
 $('#wb').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('x' in b.dataset)return open(null);ver[sel.f.path]=+b.dataset.v;bake();open(sel)};
@@ -119,10 +119,10 @@ view.onkeydown=e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],Arr
 addEventListener('keydown',e=>{if(e.key==='Escape')open(null)});
 $('#mini').onclick=e=>{const r=e.target.getBoundingClientRect(),[w,h]=dim();px=(e.clientX-r.left)/r.width*GW*T-w/z/2;py=(e.clientY-r.top)/r.height*GH*T-h/z/2;draw()};
 function sheet(){const S=[
- ['Marco com cúpula','Declara Node 22.',x=>M.building(x,6,8,24,28,22,C),22],['Marco com agulha','Declara Node 20.',x=>M.building(x,6,1,24,35,20,C),20],['Marco em bloco','Declara Node 26.',x=>M.building(x,6,9,24,27,26,C),26],
- ['Casa','Um arquivo. Mais linhas, mais andares.',x=>{M.building(x,2,24,8,8,22,C);M.building(x,14,8,14,24,22,C)},22],['Árvore','Um arquivo de teste.',x=>{M.tree(x,4,6,C,0);M.tree(x,20,8,C,1);M.tree(x,10,24,C,1);M.tree(x,25,25,C,0)},22],
- ['Lago','Um lockfile. Aqui são dois.',x=>{for(let i=0;i<9;i++)M.sea(x,6+i%3*8,6+(i/3|0)*8,i%2,C,0,1)},22],['Muro','Duas versões se encontram.',x=>{for(let j=0;j<5;j++)for(let i=0;i<3;i++)M.ground(x,20+i*8,j*8,20,C);x.fillStyle=C.wall;x.fillRect(18,0,3,36);for(let j=1;j<36;j+=8)x.fillRect(21,j,1,3)},22],
- ['Ruas','Avenida separa pastas; rua separa quarteirões.',x=>{for(let i=0;i<5;i++){M.street(x,i*8,6,2,C);M.street(x,i*8,22,1,C)}},22]];
+ ['Domed landmark','Declares Node 22.',x=>M.building(x,6,8,24,28,22,C),22],['Spired landmark','Declares Node 20.',x=>M.building(x,6,1,24,35,20,C),20],['Block landmark','Declares Node 26.',x=>M.building(x,6,9,24,27,26,C),26],
+ ['House','One file. More lines, more floors.',x=>{M.building(x,2,24,8,8,22,C);M.building(x,14,8,14,24,22,C)},22],['Tree','A test file.',x=>{M.tree(x,4,6,C,0);M.tree(x,20,8,C,1);M.tree(x,10,24,C,1);M.tree(x,25,25,C,0)},22],
+ ['Lake','A lockfile. There are two here.',x=>{for(let i=0;i<9;i++)M.sea(x,6+i%3*8,6+(i/3|0)*8,i%2,C,0,1)},22],['Wall','Two versions meet.',x=>{for(let j=0;j<5;j++)for(let i=0;i<3;i++)M.ground(x,20+i*8,j*8,20,C);x.fillStyle=C.wall;x.fillRect(18,0,3,36);for(let j=1;j<36;j+=8)x.fillRect(21,j,1,3)},22],
+ ['Streets','Avenues separate folders; streets separate blocks.',x=>{for(let i=0;i<5;i++){M.street(x,i*8,6,2,C);M.street(x,i*8,22,1,C)}},22]];
  const el=$('#sheet');el.innerHTML=S.map(s=>`<figure><canvas width="36" height="36"></canvas><h3>${s[0]}</h3><p>${s[1]}</p></figure>`).join('');
  el.querySelectorAll('canvas').forEach((c,n)=>{const x=c.getContext('2d');for(let j=0;j<5;j++)for(let i=0;i<5;i++)M.ground(x,i*8,j*8,S[n][3],C,(i*7+j*5)%9/9);S[n][2](x)})}
 await Promise.all([document.fonts.load('16px PRECINCT'),document.fonts.load('32px MARQUEE')]);

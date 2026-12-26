@@ -1,4 +1,4 @@
-// DIALECT v2: um repositório como cidade em tiles de 8 px. Tiles e planta próprios.
+// DIALECT v2: a repository as a city of 8 px tiles. Tiles and plan are our own.
 import {FILES,NAME,SHA,SAYS} from './city.js';
 export {NAME,SHA,SAYS};
 export const T=8, GW=172, GH=118;
@@ -15,7 +15,7 @@ const ns=(x,y)=>{const a=Math.floor(x),b=Math.floor(y);let u=x-a,v=y-b;u=u*u*(3-
 const size=f=>f.path in SAYS?[3,5]:isLock(f.path)?[0,0]:isTest(f.path)?[1,1]:f.lines>700?[2,3]:f.lines>150?[2,2]:[1,1];
 const area=f=>f.path in SAYS?46:isLock(f.path)?64:isTest(f.path)?4.5:(size(f)[0]+1)*(size(f)[1]+1);
 
-function split(r,items,put){ // divide um retângulo pelo peso
+function split(r,items,put){ // splits a rectangle by weight
   if(items.length===1)return put(items[0],r);
   const tot=items.reduce((a,b)=>a+b.w,0);let k=1,s=items[0].w;while(k<items.length-1&&s+items[k].w/2<tot/2)s+=items[k++].w;
   const [x,y,w,h]=r,q=s/tot;
@@ -33,7 +33,7 @@ export const districts=[],blocks=[];
 const ras=new Int16Array(RW*RH).fill(-1);
 split([0,0,RW,RH],districts,(D,r)=>split(r,D.blocks,(b,[x,y,w,h])=>{for(let j=Math.round(y);j<Math.round(y+h);j++)for(let i=Math.round(x);i<Math.round(x+w);i++)if(i<RW&&j<RH)ras[j*RW+i]=b.id}));
 export const cell=new Int16Array(GW*GH).fill(-1), ISLE=blocks.length;
-const machine={i:-1,path:'esta máquina',lines:0,imp:[],by:[],dir:'fora do repositório'};
+const machine={i:-1,path:'this machine',lines:0,imp:[],by:[],dir:'outside the repository'};
 blocks.push({id:ISLE,d:-1,files:[machine],own:true});
 const at=(x,y)=>x<0||y<0||x>=GW||y>=GH?-1:cell[y*GW+x];
 for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){
@@ -42,11 +42,11 @@ for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){
   if(u>=0&&v>=0&&u<RW&&v<RH)cell[y*GW+x]=ras[v*RW+u];
   const dx=(x-157)/9.5,dy=(y-44)/8;if(dx*dx+dy*dy+c*.7<1)cell[y*GW+x]=ISLE;
 }
-// ruas: onde o quarteirão muda; avenidas: onde o bairro muda
+// streets: where the block changes; avenues: where the district changes
 export const road=new Uint8Array(GW*GH);
 for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){const b=at(x,y);if(b<0)continue;for(const [i,j] of [[1,0],[0,1],[-1,0],[0,-1]]){const n=at(x+i,y+j);if(n<0||n===b)continue;
   if(blocks[n].d!==blocks[b].d)road[y*GW+x]=2;else if(i+j>0&&!road[y*GW+x])road[y*GW+x]=1}}
-// casas
+// houses
 export const occ=new Int16Array(GW*GH).fill(-1), homes=[];const used=new Uint8Array(GW*GH);let lost=0;
 const cellsOf=blocks.map(()=>[]);for(let i=0;i<cell.length;i++)if(cell[i]>=0&&!road[i])cellsOf[cell[i]].push(i);
 function put(f,b,w,h,gap){for(const i of cellsOf[b]){const x=i%GW,y=i/GW|0;let ok=1;
@@ -69,10 +69,10 @@ districts.forEach(D=>{let x=0,y=0,n=0;D.blocks.forEach(b=>cellsOf[b.id].forEach(
 
 export const THEMES={
  Atlas:{sea:'#0f5a66',lake:'#2f8f98',wave:'#5fa9ae',g:{22:'#f6d673',20:'#f3a78c',26:'#c6b6ea'},t:{22:'#e0b545',20:'#dc7f62',26:'#9c86cf'},road:'#8b5b2c',road2:'#5a3216',wall:'#d8232a',ink:'#122226',lit:'#fbf7ea',shade:'#cfd8cc',roof:{22:'#0f7a70',20:'#8a2440',26:'#4b3a96'},tree:'#2f7d3e',tree2:'#1c5230',ui:'#fbf7ea',fg:'#122226',dim:'#6b7a78'},
- Noite:{sea:'#070b1a',lake:'#12264e',wave:'#1e3560',g:{22:'#1c2c50',20:'#451f3a',26:'#30245c'},t:{22:'#2c4274',20:'#65305a',26:'#4a3a86'},road:'#6f7fae',road2:'#aeb8d8',wall:'#ff4d4d',ink:'#04060f',lit:'#8d9cc8',shade:'#55639a',roof:{22:'#ffd35c',20:'#ff8f6b',26:'#a9f0e4'},tree:'#2f8f7a',tree2:'#17564e',ui:'#0c1228',fg:'#e8edff',dim:'#8b98c4'},
- Carimbo:{sea:'#d5ddf4',lake:'#d5ddf4',wave:'#8d9bd2',g:{22:'#ffffff',20:'#ffffff',26:'#ffffff'},t:{22:'#c3cce8',20:'#5a6fc0',26:'#5a6fc0'},road:'#8d9bd2',road2:'#1f36a0',wall:'#e0202a',ink:'#142a8c',lit:'#ffffff',shade:'#a9b6e4',roof:{22:'#142a8c',20:'#142a8c',26:'#142a8c'},tree:'#142a8c',tree2:'#142a8c',ui:'#ffffff',fg:'#142a8c',dim:'#6474b4'}};
+ Night:{sea:'#070b1a',lake:'#12264e',wave:'#1e3560',g:{22:'#1c2c50',20:'#451f3a',26:'#30245c'},t:{22:'#2c4274',20:'#65305a',26:'#4a3a86'},road:'#6f7fae',road2:'#aeb8d8',wall:'#ff4d4d',ink:'#04060f',lit:'#8d9cc8',shade:'#55639a',roof:{22:'#ffd35c',20:'#ff8f6b',26:'#a9f0e4'},tree:'#2f8f7a',tree2:'#17564e',ui:'#0c1228',fg:'#e8edff',dim:'#8b98c4'},
+ Stamp:{sea:'#d5ddf4',lake:'#d5ddf4',wave:'#8d9bd2',g:{22:'#ffffff',20:'#ffffff',26:'#ffffff'},t:{22:'#c3cce8',20:'#5a6fc0',26:'#5a6fc0'},road:'#8d9bd2',road2:'#1f36a0',wall:'#e0202a',ink:'#142a8c',lit:'#ffffff',shade:'#a9b6e4',roof:{22:'#142a8c',20:'#142a8c',26:'#142a8c'},tree:'#142a8c',tree2:'#142a8c',ui:'#ffffff',fg:'#142a8c',dim:'#6474b4'}};
 
-// um prédio: cada dialeto tem sua arquitetura (22 cúpula, 20 agulha, 26 bloco)
+// one building: each dialect has its architecture (22 dome, 20 spire, 26 block)
 export function building(x,X,Y,w,h,v,C){
   const R=(c,a,b,p,q)=>{x.fillStyle=c;x.fillRect(X+a,Y+b,p,q)},big=w>16;
   const rh=v===20?Math.round(h*(big?.5:.45)):v===26?Math.max(2,Math.round(h*.14)):Math.round(h*.34),bh=h-rh,c=w/2;
@@ -101,15 +101,15 @@ export function render(cv,C,L,fr=0){cv.width=GW*T;cv.height=GH*T;const x=cv.getC
     if(b<0){sea(x,X,Y,n,C,fr);continue}
     ground(x,X,Y,bv[b],C,n);const o=occ[y*GW+i];
     if(o>=0&&homes[o].lake!==undefined){sea(x,X,Y,n+.12,C,fr,1)}
-    else if(L.ruas&&road[y*GW+i])street(x,X,Y,road[y*GW+i],C)}
+    else if(L.roads&&road[y*GW+i])street(x,X,Y,road[y*GW+i],C)}
   for(let y=0;y<GH;y++)for(let i=0;i<GW;i++){const b=at(i,y),X=i*T,Y=y*T;
     for(const [p,q] of [[1,0],[0,1]]){const n=at(i+p,y+q);if(b===n&&wet(i,y)===wet(i+p,y+q))continue;
       if(b<0||n<0||wet(i,y)!==wet(i+p,y+q)){x.fillStyle=C.ink;p?x.fillRect(X+7,Y,2,8):x.fillRect(X,Y+7,8,2)}
-      else if(L.fronteiras&&bv[b]!==bv[n]){x.fillStyle=C.wall;if(p){x.fillRect(X+6,Y-1,3,10);x.fillRect(X+9,Y+1,1,3)}else{x.fillRect(X-1,Y+6,10,3);x.fillRect(X+1,Y+5,3,1)}}}}
-  // rota até a ilha
+      else if(L.borders&&bv[b]!==bv[n]){x.fillStyle=C.wall;if(p){x.fillRect(X+6,Y-1,3,10);x.fillRect(X+9,Y+1,1,3)}else{x.fillRect(X-1,Y+6,10,3);x.fillRect(X+1,Y+5,3,1)}}}}
+  // ferry route to the island
   x.fillStyle=C.lit;for(let i=128;i<149;i++){const X=i*T,Y=Math.round(44+Math.sin((i-128)/21*Math.PI)*4)*T;if(at(i,Y/T)<0)x.fillRect(X+(fr?2:0),Y+3,4,2)}
   for(const h of homes){if(h.lake!==undefined)continue;const X=h.x*T,Y=h.y*T,f=h.f;
-    if(isTest(f.path)){if(L.testes)tree(x,X,Y,C,f.i%2)}
+    if(isTest(f.path)){if(L.tests)tree(x,X,Y,C,f.i%2)}
     else if(f.path in SAYS)building(x,X,Y,24,40,says(f),C);
-    else if(L.casas)building(x,X+(h.w>1?1:0),Y,h.w*T-(h.w>1?2:0),h.h*T,says(f),C)}
+    else if(L.houses)building(x,X+(h.w>1?1:0),Y,h.w*T-(h.w>1?2:0),h.h*T,says(f),C)}
 }

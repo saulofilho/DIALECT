@@ -1,4 +1,4 @@
-// Lê um repositório e junta o que o mapa precisa: arquivos, linhas, imports e falas.
+// Reads a repository and gathers what the map needs: files, lines, imports and declarations.
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -7,12 +7,12 @@ import { detect, listFiles } from "./detect.mjs";
 const BINARY = /\.(png|jpe?g|gif|ico|webp|avif|woff2?|ttf|otf|pdf|zip|gz|mp[34]|wav|ogg|webm|mov|svg|bin|wasm)$/i;
 const CODE = /\.[cm]?[jt]sx?$/;
 const TRY = ["", ".ts", ".tsx", ".js", ".jsx", ".mjs", "/index.ts", "/index.tsx", "/index.js"];
-export const LIMIT = 6000; // acima disso o mapa fica com os maiores
+export const LIMIT = 6000; // above this the map keeps the largest
 
 function read(root, file) {
   try {
     const p = path.join(root, file), st = fs.lstatSync(p);
-    if (!st.isFile()) return null; // link simbólico ou submódulo
+    if (!st.isFile()) return null; // symlink or submodule
     if (BINARY.test(file) || st.size > 20e6) return { lines: 0, src: "" };
     const b = fs.readFileSync(p);
     if (b.subarray(0, 8000).includes(0)) return { lines: 0, src: "" };
@@ -42,6 +42,6 @@ export function buildCity(root, opts) {
     return [file, lines, [...imp]];
   });
   let SHA = "";
-  try { SHA = execFileSync("git", ["-C", root, "rev-parse", "--short", "HEAD"], { stdio: ["ignore", "pipe", "ignore"] }).toString().trim(); } catch { /* sem git ou sem commit */ }
+  try { SHA = execFileSync("git", ["-C", root, "rev-parse", "--short", "HEAD"], { stdio: ["ignore", "pipe", "ignore"] }).toString().trim(); } catch { /* no git or no commit */ }
   return { NAME: report.name, SHA, TOTAL: total, FILES, SAYS };
 }

@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="generator" content="dialect">
 <title>__TITLE__</title>
 <link rel="icon" href="data:,">
-<!-- Letras PRECINCT e MARQUEE: SIL Open Font License 1.1 -->
+<!-- PRECINCT and MARQUEE fonts: SIL Open Font License 1.1 -->
 <style>
 @font-face{font-family:PRECINCT;src:url(__PRECINCT__)}@font-face{font-family:MARQUEE;src:url(__MARQUEE__)}
 :root{--ui:#fbf7ea;--fg:#122226;--dim:#6b7a78;--wall:#d8232a;--sea:#0f5a66;--fs:16px}
@@ -37,16 +37,16 @@ button:hover,button[aria-pressed=true]{background:var(--fg);color:var(--ui)}
 </head>
 <body>
 <main id="app">
-  <canvas id="view" tabindex="0" role="application" aria-label="Mapa do repositório. Arraste ou use as setas para andar, mais e menos para o zoom, clique para abrir um arquivo."></canvas>
+  <canvas id="view" tabindex="0" role="application" aria-label="Map of the repository. Drag or use the arrow keys to move, plus and minus to zoom, click to open a file."></canvas>
   <div class="w" id="side"><div class="b">
     <h1>DIALECT</h1><p id="note" hidden></p><p id="sum" aria-live="polite"></p>
     <canvas id="mini" aria-hidden="true"></canvas>
     <div id="tally"></div>
-    <button id="uni">Falar a mesma língua</button>
-    <div class="row" id="layers" role="group" aria-label="Camadas"></div>
-    <div class="row" id="themes" role="group" aria-label="Tema"></div>
+    <button id="uni">Speak one language</button>
+    <div class="row" id="layers" role="group" aria-label="Layers"></div>
+    <div class="row" id="themes" role="group" aria-label="Theme"></div>
   </div></div>
-  <div class="w" id="zoom"><div class="b"><button id="out" aria-label="Afastar">[ - ]</button><button id="in" aria-label="Aproximar">[ + ]</button></div></div>
+  <div class="w" id="zoom"><div class="b"><button id="out" aria-label="Zoom out">[ - ]</button><button id="in" aria-label="Zoom in">[ + ]</button></div></div>
   <div class="w" id="win" hidden><div class="b" id="wb" aria-live="polite"></div></div>
 </main>
 <script id="city" type="application/json">__CITY__</script>
