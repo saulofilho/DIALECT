@@ -1,9 +1,32 @@
-// Writes docs/index.html, the project's page: the live map of one repository, then how to read and use it.
-// usage: node tools/site.mjs <repository>
+// Writes the project's site: docs/index.html, with the live map of one repository, and one map per case in docs/cases/.
+// usage: node tools/site.mjs <repository> <folder with the repositories in cases.mjs>
 import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { makePage } from "../src/page.mjs";
+import { CASES } from "./cases.mjs";
 
-if (!process.argv[2]) { console.error("usage: node tools/site.mjs <repository>"); process.exit(2); }
+if (!process.argv[3]) { console.error("usage: node tools/site.mjs <repository> <folder with the cases>"); process.exit(2); }
+const html = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+const docs = (p) => new URL(`../docs/${p}`, import.meta.url);
+fs.mkdirSync(docs("cases/"), { recursive: true });
+const cases = CASES.map((c) => {
+  const root = path.join(process.argv[3], c.dir), git = (...a) => execFileSync("git", ["-C", root, ...a]).toString().trim();
+  const sha = git("rev-parse", "HEAD"), date = git("log", "-1", "--format=%cs"), at = `https://github.com/${c.repo}`;
+  for (const [file, line, words] of c.quotes) {
+    const real = fs.readFileSync(path.join(root, file), "utf8").split(/\r?\n/)[line - 1] ?? "";
+    if (!real.includes(words)) throw new Error(`${c.name}: ${file}:${line} no longer says ${JSON.stringify(words)}`);
+  }
+  const quotes = c.quotes.map(([file, line, words]) => `<li><a href="${at}/blob/${sha}/${file}#L${line}">${html(file)}:${line}</a><br>${html(words.replace(/`/g, ""))}</li>`).join("");
+  const made = makePage(root, { machine: false, at: c.quotes[0][0] }), slug = c.name.toLowerCase();
+  const swap = (from, to) => { if (made.page.split(from).length !== 2) throw new Error(`expected one ${from}`); made.page = made.page.replace(from, () => to); };
+  swap("<h1>DIALECT</h1>", `<p><a href="../#cases">&lt; All cases</a></p><h1>DIALECT</h1>`);
+  swap('<p id="sum" aria-live="polite"></p>', `<p id="sum" aria-live="polite"></p><p style="margin-top:10px">${html(c.text)}</p><p style="margin-top:10px"><a href="${at}/tree/${sha}">${html(c.repo)}</a>, ${date}</p>`);
+  fs.writeFileSync(docs(`cases/${slug}.html`), made.page);
+  console.log(`docs/cases/${slug}.html: ${made.city.FILES.length} of ${made.city.TOTAL} files, ${Math.round(made.page.length / 1024)} KB`);
+  return `<article><a class="shot" href="cases/${slug}.html"><img src="media/case-${slug}.png" width="960" height="540" loading="lazy" alt="Map of ${c.name}"></a>
+    <div><h3>${html(c.title)}</h3><p>${html(c.text)}</p><ul>${quotes}</ul><p><a href="cases/${slug}.html">Walk the map of ${c.name}</a>. ${made.city.TOTAL.toLocaleString("en-US")} files, ${date}.</p></div></article>`;
+}).join("\n");
 const URL_ = "https://saulofilho.github.io/DIALECT/", CODE = "https://github.com/saulofilho/DIALECT";
 const ABOUT = "Shows where a repository disagrees with itself about the Node version, and draws it as a pixel city.";
 let { city, page } = makePage(process.argv[2], { machine: true });
@@ -21,9 +44,14 @@ section+section{border-top:2px solid var(--fg)}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
 .cols li{padding:10px 0;border-top:2px dotted var(--dim)}
 pre{margin:14px 0 0;background:var(--fg);color:var(--ui);font:inherit;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cases{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px 48px;margin-top:32px}
+.cases article:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px 48px}
+.cases img{display:block;width:100%;height:auto;image-rendering:pixelated;border:2px solid var(--fg)}
+.cases a.shot:hover img{border-color:var(--wall)}.cases h3{font:32px/1 MARQUEE,monospace;margin:16px 0 10px;text-transform:uppercase}.cases article:first-child h3{margin-top:0}
+.cases li{padding:8px 0;border-top:2px dotted var(--dim);overflow-wrap:anywhere}.cases ul{margin:14px 0}
 .sheet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px;margin-top:28px}
 .sheet canvas{width:144px;height:144px;image-rendering:pixelated;display:block;margin-bottom:10px}
-@media(max-width:760px){#app{height:auto}.notes{padding:44px 18px}.notes h2{font-size:32px}.cols{grid-template-columns:minmax(0,1fr)}.sheet{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#app{height:auto}.notes{padding:44px 18px}.notes h2{font-size:32px}.cols,.cases,.cases article:first-child{grid-template-columns:minmax(0,1fr)}.sheet{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>`;
 
@@ -39,12 +67,17 @@ node bin/dialect.mjs ../your-repo
 node bin/dialect.mjs ../your-repo --map</pre>
     <p>The first command answers in the terminal and exits with 1 on disagreement, so it works in CI. The second writes this map as one HTML file that opens offline. It needs Node 22 or later and has no dependencies.</p></div>
 </div></section>
+<section id="cases"><div class="notes"><h2>FIVE REAL CASES</h2>
+  <p>DIALECT read a copy of each repository on 27 December 2026. Each case is a snapshot of that day, and the projects may have changed since.</p>
+  <div class="cases">
+${cases}
+  </div></div></section>
 <section><div class="notes"><h2>HOW TO READ THE CITY</h2>
   <p>Every drawing stands for something in the repository, apart from the grass and the waves.</p>
   <div class="sheet" id="sheet"></div></div></section>
 <section><div class="notes cols">
   <div><h2>WHAT IT READS</h2><ul><li>.nvmrc, .node-version, .tool-versions, mise and Netlify files.</li><li>package.json: engines, devEngines, volta and @types/node.</li><li>Dockerfiles, compose files and CI, including matrices.</li><li>Phrases such as "Node.js 22" in Markdown.</li></ul></div>
-  <div><h2>WHAT IT LETS PASS</h2><ul><li>Ranges that overlap: "&gt;=20" and "22" agree.</li><li>Code examples, changelogs and quotations. They are listed, not counted.</li><li>Files you name in .dialectignore, such as old test reports.</li><li>The Node on your own machine: shown as an island, never a failure.</li></ul></div>
+  <div><h2>WHAT IT LETS PASS</h2><ul><li>Ranges that overlap: "&gt;=20" and "22" agree.</li><li>Code examples, quotations and history, such as changelogs and old posts. They are listed, not counted.</li><li>Files you name in .dialectignore, such as old test reports.</li><li>The Node on your own machine: shown as an island, never a failure.</li></ul></div>
 </div></section>
 <section><div class="notes"><p><a href="${CODE}">Code on GitHub</a>. <a href="moodboard/">Mood board</a>. Format inspired by <a href="https://lab.mektxt.com/cardosgraphy/">CarDOSgraphy</a>; no tile, font or code came from there. PRECINCT and MARQUEE fonts, SIL OFL 1.1.</p></div></section>`;
 

@@ -126,3 +126,40 @@ test("a listed file does not fail the check, but stays visible", (t) => {
   assert.ok(r.agrees);
   assert.deepEqual(r.ignored.map((f) => `${f.file} ${f.why}`), ["REL.md listed in .dialectignore", "docs/x.md listed in .dialectignore"]);
 });
+
+test("prose: links, ranges and lists read as one phrase", (t) => {
+  const md = (s) => one(t, "README.md", s);
+  assert.deepEqual(md("[Node.js](https://nodejs.org/en/) version 24 or newer is required."), ["1 24 or later"]);
+  assert.deepEqual(md("- [Node.js][node] 22 or later"), ["1 22 or later"]);
+  assert.deepEqual(md('<a href="x">Node.js</a> 20'), ["1 20"]);
+  assert.deepEqual(md("Ghost supports Node.js 22 and 24."), ["1 22, 24"]);
+  assert.deepEqual(md("Compatible with Node 22, 24, and 26"), ["1 22, 24, 26"]);
+  assert.deepEqual(md("Node 18, 20 or later"), [`1 ${label(parse("18 || >=20"))}`]);
+  assert.deepEqual(md("Node ≥22 ≤26, Yarn 4."), ["1 22 to 26"]);
+  assert.deepEqual(md("Node 22.18 or newer, up to 26."), ["1 22 to 26"]);
+  assert.deepEqual(md("Node ^22.24.0 || ^24.24.0 || ^26.15.1;"), ["1 22, 24, 26"]);
+  assert.deepEqual(md("Use Node 22 and 16 GB of memory, or Node 22 and 8 workers."), ["1 22"]);
+  assert.deepEqual(md("Node 22, 2026 edition. Node 22 and npm 10."), ["1 22"]);
+});
+
+test("prose: a version left behind is not a rule", (t) => {
+  const md = (s, f = "README.md") => one(t, f, s);
+  for (const s of ["Removed Node.js 18", "This drops support for Node 18, and more", "Node.js 16 reached End-of-Life", "It does not work on Node 18", "Node.js v16 ➡️ v18", "Não funciona no Node 18", "| 2024-04-19 | 5.8 | Added Node.js 20 |"]) assert.deepEqual(md(s), [], s);
+  assert.deepEqual(md("We dropped Node 18 and now require Node 22."), ["1 22"]);
+  assert.deepEqual(md("Do not use yarn. Use Node 22."), ["1 22"]);
+  assert.deepEqual(md("If you do not have Docker, install Node 22"), ["1 22"]);
+  for (const f of ["blog/a.md", "www/_blog/a.mdx", "versioned_docs/v1/a.md", "docs/migration/v3.mdx", "BREAKING-CHANGES.md", "UPGRADING.md"]) assert.deepEqual(md("Node 18", f), [], f);
+  assert.deepEqual(md("Node 18", "docs/blogging.md"), ["1 18"]);
+});
+
+test("a guide that accepts an older Node than its package fails", (t) => {
+  const pkg = (node) => JSON.stringify({ engines: { node } });
+  const r = detect(repo(t, { "package.json": pkg(">=26"), "CONTRIBUTING.md": "Node 24 or newer", "a/package.json": pkg(">=22"), "a/README.md": "Node 24+", "b/README.md": "Node 22+", "docs/guide.md": "Node 20+" }));
+  assert.deepEqual(r.dialects.length, 1);
+  assert.deepEqual(r.stale.map((f) => `${f.file} ${f.set[0]} < ${f.needs.file} ${f.needs.set[0]}`).sort(), ["CONTRIBUTING.md 24 < package.json 26", "b/README.md 22 < package.json 26"]);
+  assert.equal(r.agrees, false);
+  assert.ok(detect(repo(t, { "package.json": pkg(">=22"), "README.md": "Node 22 or later" })).agrees);
+  assert.ok(detect(repo(t, { "package.json": pkg(">=22"), "README.md": "Node 24 or later" })).agrees, "asking for more is safe");
+  const cli = spawnSync(process.execPath, [BIN, repo(t, { "package.json": pkg(">=26"), "README.md": "Node 24+" }), "--no-machine"], { encoding: "utf8", env: { ...process.env, NO_COLOR: "1" } });
+  assert.equal(cli.status, 1); assert.match(cli.stdout, /README\.md:1 accepts 24 or later, but package\.json:1 needs 26 or later/);
+});

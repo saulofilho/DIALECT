@@ -20,7 +20,9 @@ It exits with 0 if the repository agrees, 1 if it disagrees and 2 if something f
 | GitHub Actions | `node-version`, including through a matrix or `env` |
 | Markdown | phrases such as "Node.js 22" or "Node 20 or later", in English and Portuguese |
 
-`>=20` and `22` agree. `>=22` and `20` disagree. Code block examples, test folders, changelogs, quotations and moving versions (`lts/*`) do not count, but they are listed.
+`>=20` and `22` agree. `>=22` and `20` disagree. Code block examples, test folders, quotations and moving versions (`lts/*`) do not count, but they are listed. Neither does history: changelogs, blog posts, migration guides, dated table rows, and phrases such as "dropped Node 18".
+
+One case fails even when the ranges overlap: a README, CONTRIBUTING or similar guide that accepts "Node 24 or later" while `engines` in the nearest `package.json` asks for `>=26`. Whoever follows that guide can end up below the minimum.
 
 ## Exceptions
 
@@ -57,11 +59,11 @@ Writes `dialect-secscan.html`, a single file that opens with no server and no in
 
 Files that declare no version inherit the one from the nearest package, walking up the folders. The map contains the names of your files: keep that in mind before sharing the map of a private repository.
 
-The project page, `docs/index.html`, comes from `node tools/site.mjs <repository>`. `docs/moodboard/` holds the visual studies, made with data from secscan.
+The project page, `docs/index.html`, comes from `node tools/site.mjs <repository> <folder with the cases>`. The cases are listed in `tools/cases.mjs`. `docs/moodboard/` holds the visual studies, made with data from secscan.
 
 ## Limits
 
-- Prose is read by pattern, not by meaning: "does not work on Node 18" written without quotes still counts as 18.
+- Prose is read by pattern, not by meaning. "Node 14 to 16 for the old framework" counts as a rule of this repository.
 - The map has seven architectures. A repository with more than seven versions repeats a drawing.
 - Above 6,000 files, the map keeps the largest and says so.
 

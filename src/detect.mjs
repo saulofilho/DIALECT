@@ -10,7 +10,9 @@ export { label, dialects, parse };
 const SKIP = /(^|\/)(node_modules|vendor|dist|build|coverage|\.git|\.next|\.venv|venv)\//;
 // places where a version is a sample or history, not a rule
 const SAMPLE = /(^|\/)(fixtures?|__fixtures__|__tests__|tests?|testdata|examples?|samples?|templates?)\//i;
-const HISTORY = /(^|\/)(change(log|s)|history|releases?|news|migrat\w*)[^/]*\.(md|mdx|rst|txt)$/i;
+const HISTORY = /(^|\/)((breaking[-_ ]?)?change(log|s)|history|releases?|news|migrat\w*|upgrad\w*)[^/]*\.(md|mdx|rst|txt)$|(^|\/)(_?blog|_?posts|versioned_docs|archived?|changelogs?|releases|migrations?|upgrad\w*)\/.*\.(md|mdx|rst|txt)$/i;
+// files that tell people how to work on the package next to them
+const GUIDE = /(^|\/)(readme|contributing|develop\w*|install\w*|setup|agents|claude)(\.[\w-]+)?\.mdx?$/i;
 
 export function listFiles(root) {
   try {
@@ -140,7 +142,37 @@ function yaml(src) {
   return out;
 }
 
-const PROSE = /\bnode(?:\.?js)?\b[\s*_`:]*(?:(?:version|versão|versao|lts)\b[\s*_`:]*)?(>=|≥|>|\^|~)?\s*(v?\d{1,2}(?:\.(?:\d+|x))*)(?![\w%]|\.\d)(\s*\+|\s*(?:or|and|ou|e)\s+(?:later|newer|higher|above|up|superior(?:es)?|mais|acima|posterior(?:es)?))?/gi;
+// prose is read in steps: "Node", its first version, then "or later", an upper limit, or more versions
+const V = String.raw`(v?\d{1,2}(?:\.(?:\d+|x))*)(?![\w%]|\.\d|\/\d)`;
+const HEAD = new RegExp(String.raw`\bnode(?:\.?js)?\b[\s*_${"`"}:]*(?:(?:at\s+)?(?:version|versão|versao|lts)\b[\s*_${"`"}:]*)?(>=|≥|>|\^|~)?\s*${V}`, "gi");
+const LATER = /(\s*\+|\s*(?:or|and|ou|e)\s+(?:later|newer|higher|above|up|superior(?:es)?|mais|acima|posterior(?:es)?)\b)/iy;
+const UPTO = new RegExp(String.raw`,?\s*(?:(?:and|e)\s+)?(?:(<=|≤|<)|up to|até)\s*${V}`, "iy");
+// a number with a unit is not a version: "Node 22 and 16 GB"
+const MORE = new RegExp(String.raw`(?:\s*(?:,|\/|&|\\?\|\\?\|)\s*(?:(?:and|or|e|ou)\s+)?|\s+(?:and|or|e|ou)\s+)(>=|≥|\^|~)?${V}(?!\s*(?:[kmg]i?b|ms|cores?|v?cpus?|workers?|threads?|files?|tests?|other|more|min\w*|sec\w*|hours?|days?|years?|packages?|times)\b)`, "iy");
+
+/** From the first version on, reads the whole phrase. Returns the range and where it ends. */
+function phrase(l, m) {
+  const next = (re) => { re.lastIndex = end; const k = re.exec(l); if (k) end = re.lastIndex; return k; };
+  const major = (v) => parseInt(v.replace(/^v/i, ""), 10);
+  let end = m.index + m[0].length, op = m[1], v = m[2];
+  const out = [];
+  for (;;) {
+    let part = (next(LATER) || op === "≥" ? ">=" : op || "") + v;
+    if (/^>/.test(part)) { const u = next(UPTO); if (u) part += ` ${u[1] === "<" ? "<" : "<="}${u[2]}`; }
+    out.push(part);
+    const at = end, k = next(MORE);
+    if (!k || major(k[2]) < 4 || major(k[2]) > 40) { end = at; break; }
+    [, op, v] = k;
+  }
+  return { raw: out.join(" || "), end };
+}
+
+// words that say a version was left behind, on either side of it
+const GONE_BEFORE = /\b(remov\w+|drop(s|ped|ping)?|no longer|deprecat\w+|(does|do|did|is|are|will)(n['’]t| not)|cannot|can['’]t|não|sem suporte)\b[^,;]*$/i;
+const GONE_AFTER = /^[^,;.]{0,30}?(end[- ]of[- ]life|\bEOL\b|no longer|deprecated|unsupported|(is|are)(n['’]t| not) supported|➡|→|->|não é mais)/i;
+const gone = (l, a, z) => GONE_BEFORE.test(l.slice(0, a).split(/[.;,]\s|\brequir\w*|\bneeds?\b|\bnow\b/i).pop()) || GONE_AFTER.test(l.slice(z));
+// a table row with a date is a log entry
+const LOG = /^\s*\|.*\b(19|20)\d\d-\d\d(-\d\d)?\b/;
 
 function markdown(src) {
   const out = [], seen = [];
@@ -154,16 +186,18 @@ function markdown(src) {
       if (m && /^\d/.test(m[1])) seen.push({ line: i + 1, raw: tag(m[1]), text: cut(l), kind: "prose", why: "inside an example" });
       return;
     }
+    const badge = /img\.shields\.io|badge/i.test(l);
+    // links and tags leave only their text, so "[Node.js](url) version 24" reads as a phrase
+    l = l.replace(/!?\[([^\]]*)\](?:\([^)]*\)|\[[^\]]*\])/g, "$1").replace(/<\/?[a-z][^>]*>/gi, "");
     // text in quotes or backticks is a quotation, not a rule
     const quoted = [...l.matchAll(/"[^"]*"|“[^”]*”|`[^`]*`/g)].map((q) => [q.index, q.index + q[0].length]);
-    const badge = /img\.shields\.io|badge/i.test(l);
-    for (const m of l.matchAll(PROSE)) {
+    for (const m of l.matchAll(HEAD)) {
       const major = parseInt(m[2].replace(/^v/i, ""), 10);
       if (major < 4 || major > 40 || (major < 10 && !/js/i.test(m[0]))) continue; // "node 3 of 5" is not a version
-      const op = m[3] ? ">=" : m[1] === "≥" ? ">=" : m[1] || "";
+      const { raw, end } = phrase(l, m);
       // only the sentence that holds the version
-      const a = Math.max(l.lastIndexOf(". ", m.index) + 1, 0), z = l.slice(m.index + m[0].length).search(/[.;](\s|$)/);
-      out.push({ line: i + 1, raw: op + m[2], text: tidy(l.slice(a, z < 0 ? undefined : m.index + m[0].length + z + 1)), kind: badge ? "badge" : "prose", ...(/^node:\d/i.test(m[0]) ? { why: "image named in prose" } : quoted.some(([a, z]) => m.index >= a && m.index < z) && { why: "quotation" }) });
+      const a = Math.max(l.lastIndexOf(". ", m.index) + 1, 0), z = l.slice(end).search(/[.;](\s|$)/);
+      out.push({ line: i + 1, raw, text: tidy(l.slice(a, z < 0 ? undefined : end + z + 1)), kind: badge ? "badge" : "prose", ...(/^node:\d/i.test(m[0]) ? { why: "image named in prose" } : quoted.some(([a, z]) => m.index >= a && m.index < z) ? { why: "quotation" } : LOG.test(l) ? { why: "history" } : gone(l, m.index, end) && { why: "version left behind" }) });
     }
   });
   return [...out, ...seen];
@@ -184,6 +218,7 @@ const READERS = [
  *  found    what counts: {file, line, set, raw, text, kind}, one per file and version
  *  ignored  findings that do not count, with the reason in `why`
  *  dialects smallest list of versions that satisfies everyone
+ *  stale    guides that accept an older Node than their package does: {...finding, needs}
  */
 export function detect(root, { machine = false } = {}) {
   const found = [], ignored = [], files = listFiles(root), marked = readIgnore(root);
@@ -205,10 +240,19 @@ export function detect(root, { machine = false } = {}) {
     for (const h of mine) { const k = h.set.join(); if (!seen.has(k)) { seen.add(k); found.push(h); } }
   }
   const repo = dialects(found.map((f) => f.set));
+  // "24 or later" and ">=26" share versions, but whoever follows the guide on 24 is below the minimum
+  const engines = new Map(found.filter((f) => f.kind === "engines").map((f) => [path.posix.dirname(f.file), f])), stale = [];
+  for (const f of found) {
+    if (f.kind !== "prose" || !GUIDE.test(f.file)) continue;
+    let dir = path.posix.dirname(f.file);
+    while (!engines.has(dir) && dir !== ".") dir = path.posix.dirname(dir);
+    const needs = engines.get(dir);
+    if (needs && f.set[0] < needs.set[0] && f.set.some((n) => needs.set.includes(n))) stale.push({ ...f, needs });
+  }
   const all = [...found];
   if (machine) {
     const v = process.version;
     all.push({ file: "this machine", line: 0, raw: v, text: `node -v says ${v}`, kind: "machine", set: parse(v) });
   }
-  return { name: path.basename(path.resolve(root)), found: all, ignored, dialects: dialects(all.map((f) => f.set)), agrees: repo.length < 2, files: files.length };
+  return { name: path.basename(path.resolve(root)), found: all, ignored, dialects: dialects(all.map((f) => f.set)), stale, agrees: repo.length < 2 && !stale.length, files: files.length };
 }

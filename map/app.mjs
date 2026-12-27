@@ -12,13 +12,14 @@ const row=(a,b)=>`<div class="r"><span>${a}</span><i></i><b>${esc(b)}</b></div>`
 const first=Object.fromEntries(Object.entries(ver)),START=[...M.picked()];
 const short=k=>{const s=label(ver[k]);return s.replace(' or later','+')};
 if(DATA.TOTAL>F.length){$('#note').hidden=false;$('#note').textContent=`Showing the largest ${nf(F.length)} of ${nf(DATA.TOTAL)} files.`}
-const base=p=>p.split('/').pop();
+const base=p=>p.split('/').pop(),OLD=Object.values(SAYS).filter(a=>a.some(s=>s.needs)).length;
 function bake(){M.render(W[0],C,L,0);M.render(W[1],C,L,1);
   const m=$('#mini');m.width=GW;m.height=GH;mini();
   const st=document.documentElement.style;for(const k of ['ui','fg','dim','wall','sea'])st.setProperty('--'+k,C[k]);
   const by={},repo=Object.keys(ver).filter(k=>k!==ME);for(const k in ver)(by[M.spoken(k)]??=[]).push(k);
   const n=M.picked().length,own=new Set(repo.map(M.spoken)).size;
   $('#sum').textContent=!repo.length?`${M.NAME} does not say which Node to use.`:n===1?`${M.NAME} speaks one language.`:own===1?`${M.NAME} speaks one language, but this machine uses another.`:`${M.NAME} speaks ${n} dialects of Node.`;
+  if(OLD)$('#sum').textContent+=OLD>1?` ${OLD} guides accept an older Node than their package does.`:' One guide accepts an older Node than its package does.';
   $('#tally').innerHTML=Object.keys(by).sort((p,q)=>p-q).map(v=>row(`Node ${v}`,`${by[v].length} ${by[v].length>1?'places':'place'}`)).join('')+row('Files',nf(DATA.TOTAL));
   const u=$('#uni');u.hidden=!repo.length||START.length<2;u.textContent=n===1?'Back to today':'Speak one language';
   $('#layers').innerHTML=Object.keys(L).map(k=>`<button data-k="${k}" role="checkbox" aria-checked="${L[k]}">[${L[k]?'x':' '}] ${k}</button>`).join('');
@@ -49,7 +50,7 @@ function open(q){sel=q;const w=$('#win');if(!q){w.hidden=true;draw();return}
   const f=q.f,own=f.path in SAYS,who=M.speaker(f),lock=M.isLock(f.path),test=M.isTest(f.path),v=says(f),all=own?SAYS[f.path]:[],now=who===null?'':'NODE '+label(ver[who]).toUpperCase();
   $('#wb').innerHTML=`<canvas width="24" height="40"></canvas><h2>${own?now:lock?'LOCKFILE':test?'TEST':now||'NO VERSION'}</h2><p style="overflow-wrap:anywhere">${esc(f.path)}${own&&all[0].line?':'+all[0].line:''}</p>`+
    (own?`<p class="q">${esc(ver[f.path]===first[f.path]?all[0].text:'Changed here on the map. The file says '+label(first[f.path])+'.')}</p>`:'')+`<div style="clear:both"></div>`+
-   all.slice(1,5).map(s=>row('Also says '+label(s.set),'line '+s.line)).join('')+
+   all.filter(s=>s.needs).map(s=>row('Too low: needs',s.needs)).join('')+all.slice(1,5).map(s=>row('Also says '+label(s.set),'line '+s.line)).join('')+
    (f.i>=0?row('Lines',f.lines?nf(f.lines):'binary')+row('Imports',f.imp.length)+row('Imported by',f.by.length):'')+(own?'':row('Inherits from',who??'no one'))+
    `<div class="row">${own&&START.length>1?START.map(n=>`<button data-v="${n}" aria-pressed="${n===M.spoken(f.path)}">[ speak ${n} ]</button>`).join(''):''}<button data-x>[ close ]</button></div>`;
   const x=$('#wb canvas').getContext('2d'),tall=v===20||v===18;if(test&&!own){x.setTransform(3,0,0,3,0,12);M.tree(x,0,0,C,f.i%2)}else if(lock)for(let i=0;i<15;i++)M.sea(x,i%3*8,(i/3|0)*8,i%2,C,0,1);else M.building(x,0,tall?0:8,24,tall?40:32,v,C);
@@ -72,7 +73,7 @@ $('#mini').onclick=e=>{const r=e.target.getBoundingClientRect(),[w,h]=dim();px=(
 await Promise.all([document.fonts.load('16px PRECINCT'),document.fonts.load('32px MARQUEE')]);
 {// open where there is disagreement; without any, at a declaration
  const own=homes.filter(h=>h.f.path in SAYS&&h.f.path!==ME),c={};own.forEach(h=>{const v=M.spoken(h.f.path);c[v]=(c[v]||0)+1});
- const h=own.sort((p,q)=>c[M.spoken(p.f.path)]-c[M.spoken(q.f.path)])[0]??homes[0],[w,ht]=dim();if(h){px=(h.x+2)*T-(innerWidth>760?w*.62:w/2)/z;py=(h.y+6)*T-ht/z/2}}
-bake();
+ const h=homeOf[DATA.AT]??own.sort((p,q)=>c[M.spoken(p.f.path)]-c[M.spoken(q.f.path)])[0]??homes[0],[w,ht]=dim();if(h){px=(h.x+2)*T-(innerWidth>760?w*.62:w/2)/z;py=(h.y+6)*T-ht/z/(DATA.AT&&innerWidth>760?3:2)}}
+bake();if(homeOf[DATA.AT])open(homeOf[DATA.AT]);
 const ro=new ResizeObserver(draw);ro.observe(view);
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!document.hidden&&!dr){fr^=1;draw()}},800);

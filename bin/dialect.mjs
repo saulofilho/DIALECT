@@ -53,6 +53,10 @@ else {
     const w = Math.max(...[...groups.keys()].map((k) => k.length)) + 2;
     [...groups].sort((a, b) => b[1].length - a[1].length).forEach(([k, fs], i) => fs.forEach((f, j) =>
       say.push((j ? " ".repeat(w) : c(HUE[i % HUE.length], k.padEnd(w))) + f.file + (f.line ? c("dim", `:${f.line}`) : "") + c("dim", `  ${f.text}`))));
+    if (r.stale.length) {
+      say.push("", c("red", "Minimum out of date:"));
+      for (const f of r.stale) say.push(`  ${f.file}:${f.line} accepts ${label(f.set)}, but ${f.needs.file}:${f.needs.line} needs ${label(f.needs.set)}`);
+    }
     if (!r.agrees) say.push("", c("red", "The repository disagrees with itself."));
     else if (n > 1) say.push("", "The repository agrees, but this machine uses another version.");
   }

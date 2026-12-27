@@ -58,6 +58,9 @@ export function label(set) {
   const run = set.every((n, i) => !i || n === set[i - 1] + 1);
   if (run && set.at(-1) === MAX) return `${set[0]} or later`;
   if (run && set[0] === 0) return `up to ${set.at(-1)}`;
+  // "18 || >=20" keeps its open end instead of listing every number
+  const open = set.at(-1) === MAX ? set.findLastIndex((n, i) => i && n !== set[i - 1] + 1) : -1;
+  if (open > 0) return `${set.slice(0, open).join(", ")}, ${set[open]} or later`;
   return run && set.length > 2 ? `${set[0]} to ${set.at(-1)}` : set.join(", ");
 }
 
