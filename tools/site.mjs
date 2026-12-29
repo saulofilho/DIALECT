@@ -18,14 +18,15 @@ const cases = CASES.map((c) => {
     if (!real.includes(words)) throw new Error(`${c.name}: ${file}:${line} no longer says ${JSON.stringify(words)}`);
   }
   const quotes = c.quotes.map(([file, line, words]) => `<li><a href="${at}/blob/${sha}/${file}#L${line}">${html(file)}:${line}</a><br>${html(words.replace(/`/g, ""))}</li>`).join("");
+  const fix = c.fix ? `<p class="fix"><b>Fix sent.</b> ${html(c.fix[0])} <a href="${c.fix[2]}">${html(c.fix[1])}</a></p>` : "";
   const made = makePage(root, { machine: false, at: c.quotes[0][0] }), slug = c.name.toLowerCase();
   const swap = (from, to) => { if (made.page.split(from).length !== 2) throw new Error(`expected one ${from}`); made.page = made.page.replace(from, () => to); };
   swap("<h1>DIALECT</h1>", `<p><a href="../#cases">&lt; All cases</a></p><h1>DIALECT</h1>`);
-  swap('<p id="sum" aria-live="polite"></p>', `<p id="sum" aria-live="polite"></p><p style="margin-top:10px">${html(c.text)}</p><p style="margin-top:10px"><a href="${at}/tree/${sha}">${html(c.repo)}</a>, ${date}</p>`);
+  swap('<p id="sum" aria-live="polite"></p>', `<p id="sum" aria-live="polite"></p><p style="margin-top:10px">${html(c.text)}</p>${fix.replace('class="fix"', 'style="margin-top:10px"')}<p style="margin-top:10px"><a href="${at}/tree/${sha}">${html(c.repo)}</a>, ${date}</p>`);
   fs.writeFileSync(docs(`cases/${slug}.html`), made.page);
   console.log(`docs/cases/${slug}.html: ${made.city.FILES.length} of ${made.city.TOTAL} files, ${Math.round(made.page.length / 1024)} KB`);
   return `<article><a class="shot" href="cases/${slug}.html"><img src="media/case-${slug}.png" width="960" height="540" loading="lazy" alt="Map of ${c.name}"></a>
-    <div><h3>${html(c.title)}</h3><p>${html(c.text)}</p><ul>${quotes}</ul><p><a href="cases/${slug}.html">Walk the map of ${c.name}</a>. ${made.city.TOTAL.toLocaleString("en-US")} files, ${date}.</p></div></article>`;
+    <div><h3>${html(c.title)}</h3><p>${html(c.text)}</p><ul>${quotes}</ul>${fix}<p><a href="cases/${slug}.html">Walk the map of ${c.name}</a>. ${made.city.TOTAL.toLocaleString("en-US")} files, ${date}.</p></div></article>`;
 }).join("\n");
 const URL_ = "https://saulofilho.github.io/DIALECT/", CODE = "https://github.com/saulofilho/DIALECT";
 const ABOUT = "Shows where a repository disagrees with itself about the Node version, and draws it as a pixel city.";
@@ -48,7 +49,7 @@ pre{margin:14px 0 0;background:var(--fg);color:var(--ui);font:inherit;padding:16
 .cases article:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px 48px}
 .cases img{display:block;width:100%;height:auto;image-rendering:pixelated;border:2px solid var(--fg)}
 .cases a.shot:hover img{border-color:var(--wall)}.cases h3{font:32px/1 MARQUEE,monospace;margin:16px 0 10px;text-transform:uppercase}.cases article:first-child h3{margin-top:0}
-.cases li{padding:8px 0;border-top:2px dotted var(--dim);overflow-wrap:anywhere}.cases ul{margin:14px 0}
+.cases li{padding:8px 0;border-top:2px dotted var(--dim);overflow-wrap:anywhere}.cases ul{margin:14px 0}.cases .fix{border:2px solid var(--fg);padding:12px 14px;margin-bottom:14px}
 .sheet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px;margin-top:28px}
 .sheet canvas{width:144px;height:144px;image-rendering:pixelated;display:block;margin-bottom:10px}
 @media(max-width:760px){#app{height:auto}.notes{padding:44px 18px}.notes h2{font-size:32px}.cols,.cases,.cases article:first-child{grid-template-columns:minmax(0,1fr)}.sheet{grid-template-columns:repeat(2,minmax(0,1fr))}}
